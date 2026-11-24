@@ -7,6 +7,8 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 const router = express.Router();
 
 // Get pending listings
+
+ // Get pending listings with their images
 router.get(
     "/listings/pending",
     authenticateToken,
@@ -17,7 +19,21 @@ router.get(
                 `SELECT
                     l.*,
                     u.full_name AS landlord_name,
-                    u.email AS landlord_email
+                    u.email AS landlord_email,
+                    COALESCE(
+                        (
+                            SELECT json_agg(
+                                json_build_object(
+                                    'image_id', li.image_id,
+                                    'image_url', li.image_url
+                                )
+                                ORDER BY li.created_at DESC
+                            )
+                            FROM listing_images li
+                            WHERE li.listing_id = l.listing_id
+                        ),
+                        '[]'::json
+                    ) AS images
                  FROM listings l
                  JOIN users u ON l.landlord_id = u.user_id
                  WHERE l.status = 'pending'
@@ -40,6 +56,7 @@ router.get(
         }
     }
 );
+
 
 // Approve a listing
 router.patch(

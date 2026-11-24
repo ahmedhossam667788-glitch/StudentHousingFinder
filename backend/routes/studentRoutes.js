@@ -1,11 +1,16 @@
+
 const express = require("express");
 const pool = require("../config/db");
 const authenticateToken = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
+const { recordBookingEvent } = require("../aws/bookingEventService");
+const { sendBookingToLambda } = require("../aws/bookingApiService");
 
 const router = express.Router();
 
-// Get approved room listings
+// ==========================================
+// GET APPROVED ROOM LISTINGS
+// ==========================================
 
 router.get(
     "/listings",
@@ -14,62 +19,58 @@ router.get(
     async (req, res) => {
         try {
             const {
-    min_price,
-    max_price,
-    gender_policy,
-    max_distance,
-    university_id
-} = req.query;
+                min_price,
+                max_price,
+                gender_policy,
+                max_distance,
+                university_id
+            } = req.query;
 
-// Get student's registered university
-const studentResult = await pool.query(
-    `SELECT university_id
-     FROM users
-     WHERE user_id = $1`,
-    [req.user.user_id]
-);
+            const studentResult = await pool.query(
+                `SELECT university_id
+                 FROM users
+                 WHERE user_id = $1`,
+                [req.user.user_id]
+            );
 
-if (studentResult.rows.length === 0) {
-    return res.status(404).json({
-        success: false,
-        message: "Student account not found"
-    });
-}
+            if (studentResult.rows.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "Student account not found"
+                });
+            }
 
-// Use selected university or student's registered university
-const selectedUniversityId =
-    university_id === undefined
-        ? studentResult.rows[0].university_id
-        : Number(university_id);
+            const selectedUniversityId =
+                university_id === undefined
+                    ? studentResult.rows[0].university_id
+                    : Number(university_id);
 
-if (
-    !Number.isInteger(selectedUniversityId) ||
-    selectedUniversityId <= 0
-) {
-    return res.status(400).json({
-        success: false,
-        message: "Invalid university ID"
-    });
-}
+            if (
+                !Number.isInteger(selectedUniversityId) ||
+                selectedUniversityId <= 0
+            ) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid university ID"
+                });
+            }
 
-// Get selected university coordinates
-const universityResult = await pool.query(
-    `SELECT latitude, longitude
-     FROM universities
-     WHERE university_id = $1`,
-    [selectedUniversityId]
-);
+            const universityResult = await pool.query(
+                `SELECT latitude, longitude
+                 FROM universities
+                 WHERE university_id = $1`,
+                [selectedUniversityId]
+            );
 
-if (universityResult.rows.length === 0) {
-    return res.status(404).json({
-        success: false,
-        message: "University not found"
-    });
-}
+            if (universityResult.rows.length === 0) {
+                return res.status(404).json({
+                    success: false,
+                    message: "University not found"
+                });
+            }
 
-const { latitude, longitude } = universityResult.rows[0];
+            const { latitude, longitude } = universityResult.rows[0];
 
-            // Validate distance filter
             if (max_distance !== undefined) {
                 const distance = Number(max_distance);
 
@@ -233,7 +234,9 @@ const { latitude, longitude } = universityResult.rows[0];
     }
 );
 
-// Get student's favorites
+// ==========================================
+// GET STUDENT FAVORITES
+// ==========================================
 
 router.get(
     "/favorites",
@@ -287,6 +290,7 @@ router.get(
 
         } catch (error) {
             console.error(error.message);
+
             res.status(500).json({
                 success: false,
                 message: "Failed to fetch favorites"
@@ -295,8 +299,10 @@ router.get(
     }
 );
 
+// ==========================================
+// ADD FAVORITE
+// ==========================================
 
-// Add listing to favorites
 router.post(
     "/favorites/:listingId",
     authenticateToken,
@@ -331,6 +337,7 @@ router.post(
 
         } catch (error) {
             console.error(error.message);
+
             res.status(500).json({
                 success: false,
                 message: "Failed to add favorite"
@@ -339,7 +346,10 @@ router.post(
     }
 );
 
-// Remove listing from favorites
+// ==========================================
+// REMOVE FAVORITE
+// ==========================================
+
 router.delete(
     "/favorites/:listingId",
     authenticateToken,
@@ -350,7 +360,7 @@ router.delete(
                 `DELETE FROM favorites
                  WHERE student_id = $1 AND listing_id = $2
                  RETURNING *`,
-                [req.user.user_id, req.params.listingId]
+                [req.params.listingId, req.user.user_id]
             );
 
             if (result.rows.length === 0) {
@@ -367,6 +377,7 @@ router.delete(
 
         } catch (error) {
             console.error(error.message);
+
             res.status(500).json({
                 success: false,
                 message: "Failed to remove favorite"
@@ -374,7 +385,11 @@ router.delete(
         }
     }
 );
-// Create a room reservation
+
+// ==========================================
+// CREATE ROOM RESERVATION
+// 20% Deposit + PostgreSQL + AWS Events
+// ==========================================
 
 router.post(
     "/reservations",
@@ -389,31 +404,48 @@ router.post(
             if (
                 !Number.isInteger(Number(listing_id)) ||
                 Number(listing_id) <= 0 ||
-                !start_date
+                !start_date ||
+                !end_date
             ) {
                 return res.status(400).json({
                     success: false,
-                    message: "Valid listing ID and start date are required"
+                    message: "Valid listing ID, start date, and end date are required"
                 });
             }
 
-            if (
-                end_date &&
-                (!/^\d{4}-\d{2}-\d{2}$/.test(end_date) ||
-                    end_date <= start_date)
-            ) {
+            const isValidDate = (date) => {
+                if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+                    return false;
+                }
+
+                const parsed = new Date(`${date}T00:00:00.000Z`);
+
+                return (
+                    !Number.isNaN(parsed.getTime()) &&
+                    parsed.toISOString().slice(0, 10) === date
+                );
+            };
+
+            if (!isValidDate(start_date) || !isValidDate(end_date)) {
                 return res.status(400).json({
                     success: false,
-                    message: "End date must be a valid date after start date"
+                    message: "Start date and end date must be valid dates in YYYY-MM-DD format"
                 });
             }
 
-            if (!/^\d{4}-\d{2}-\d{2}$/.test(start_date)) {
+            if (end_date <= start_date) {
                 return res.status(400).json({
                     success: false,
-                    message: "Start date must use YYYY-MM-DD format"
+                    message: "End date must be after start date"
                 });
             }
+
+            const start = new Date(`${start_date}T00:00:00.000Z`);
+            const end = new Date(`${end_date}T00:00:00.000Z`);
+
+            const numberOfDays = Math.round(
+                (end - start) / (1000 * 60 * 60 * 24)
+            );
 
             client = await pool.connect();
 
@@ -425,9 +457,9 @@ router.post(
                 [7412, Number(listing_id)]
             );
 
-            // Check listing availability
+            // Get approved listing and monthly price
             const listing = await client.query(
-                `SELECT listing_id
+                `SELECT listing_id, price
                  FROM listings
                  WHERE listing_id = $1
                    AND status = 'approved'
@@ -445,16 +477,47 @@ router.post(
                 });
             }
 
-            // Check overlapping pending or confirmed reservations
+            const monthlyPrice = Number(listing.rows[0].price);
+
+            if (!Number.isFinite(monthlyPrice) || monthlyPrice <= 0) {
+                await client.query("ROLLBACK");
+
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid room price"
+                });
+            }
+
+            // Calculate total, deposit, and remaining balance
+            const totalAmount = Number(
+                ((monthlyPrice / 30) * numberOfDays).toFixed(2)
+            );
+
+            const depositAmount = Number(
+                (totalAmount * 0.20).toFixed(2)
+            );
+
+            const remainingBalance = Number(
+                (totalAmount - depositAmount).toFixed(2)
+            );
+
+            // Check overlapping active reservations.
+            // Unpaid reservations only block the room for 15 minutes.
             const overlappingReservations = await client.query(
                 `SELECT reservation_id
                  FROM reservations
                  WHERE listing_id = $1
-                   AND status IN ('pending', 'confirmed')
-                   AND start_date < COALESCE($3::date, 'infinity'::date)
+                   AND (
+                       status IN ('pending', 'confirmed')
+                       OR (
+                           status = 'pending_payment'
+                           AND created_at > NOW() - INTERVAL '15 minutes'
+                       )
+                   )
+                   AND start_date < $3::date
                    AND COALESCE(end_date, 'infinity'::date) > $2::date
                  LIMIT 1`,
-                [listing_id, start_date, end_date || null]
+                [listing_id, start_date, end_date]
             );
 
             if (overlappingReservations.rows.length > 0) {
@@ -466,15 +529,15 @@ router.post(
                 });
             }
 
-            // Check listing unavailable periods
+            // Check unavailable periods
             const unavailablePeriod = await client.query(
                 `SELECT period_id
                  FROM listing_unavailable_periods
                  WHERE listing_id = $1
-                   AND start_date < COALESCE($3::date, 'infinity'::date)
+                   AND start_date < $3::date
                    AND end_date >= $2::date
                  LIMIT 1`,
-                [listing_id, start_date, end_date || null]
+                [listing_id, start_date, end_date]
             );
 
             if (unavailablePeriod.rows.length > 0) {
@@ -486,26 +549,119 @@ router.post(
                 });
             }
 
-            // Create reservation request
-            const result = await client.query(
+            // Create reservation with pending_payment status
+            const reservationResult = await client.query(
                 `INSERT INTO reservations
-                    (student_id, listing_id, start_date, end_date)
-                 VALUES ($1, $2, $3, $4)
+                    (student_id, listing_id, start_date, end_date, status)
+                 VALUES ($1, $2, $3, $4, 'pending_payment')
                  RETURNING *`,
                 [
                     req.user.user_id,
                     listing_id,
                     start_date,
-                    end_date || null
+                    end_date
                 ]
             );
 
+            const reservation = reservationResult.rows[0];
+
+            // Create pending deposit payment record
+            const paymentResult = await client.query(
+                `INSERT INTO payments
+                    (reservation_id, payment_type, amount, currency, status)
+                 VALUES ($1, 'deposit', $2, 'EGP', 'pending')
+                 RETURNING *`,
+                [
+                    reservation.reservation_id,
+                    depositAmount
+                ]
+            );
+
+            const payment = paymentResult.rows[0];
+
             await client.query("COMMIT");
 
-            res.status(201).json({
+            // Record payment-pending event in DynamoDB
+            let eventLogged = false;
+
+            try {
+                await recordBookingEvent({
+                    reservationId: reservation.reservation_id,
+                    listingId: reservation.listing_id,
+                    studentId: reservation.student_id,
+                    eventType: "PAYMENT_PENDING",
+                    details: {
+                        status: reservation.status,
+                        payment_id: payment.payment_id,
+                        deposit_amount: depositAmount,
+                        total_amount: totalAmount,
+                        start_date,
+                        end_date,
+                        source: "student_reservation_api"
+                    }
+                });
+
+                eventLogged = true;
+
+                console.log(
+                    `DynamoDB event recorded for reservation ${reservation.reservation_id}`
+                );
+
+            } catch (dynamoError) {
+                console.error(
+                    "DynamoDB booking event error:",
+                    dynamoError.message
+                );
+            }
+
+            // Send event through API Gateway to Lambda
+            let lambdaProcessed = false;
+            let lambdaResponse = null;
+
+            try {
+                lambdaResponse = await sendBookingToLambda({
+                    reservationId: reservation.reservation_id,
+                    listingId: reservation.listing_id,
+                    studentId: reservation.student_id,
+                    eventType: "PAYMENT_PENDING"
+                });
+
+                lambdaProcessed = true;
+
+                console.log(
+                    `Lambda processed reservation ${reservation.reservation_id}`
+                );
+
+            } catch (lambdaError) {
+                console.error(
+                    "API Gateway / Lambda error:",
+                    lambdaError.message
+                );
+            }
+
+            return res.status(201).json({
                 success: true,
-                message: "Reservation request submitted successfully",
-                reservation: result.rows[0]
+                message: "Reservation created. Deposit payment is required.",
+                reservation,
+                payment: {
+                    payment_id: payment.payment_id,
+                    payment_type: payment.payment_type,
+                    amount: depositAmount,
+                    currency: "EGP",
+                    status: payment.status
+                },
+                pricing: {
+                    monthly_price: monthlyPrice,
+                    number_of_days: numberOfDays,
+                    total_amount: totalAmount,
+                    deposit_percentage: 20,
+                    deposit_amount: depositAmount,
+                    remaining_percentage: 80,
+                    remaining_balance: remainingBalance
+                },
+                event_logged: eventLogged,
+                lambda_processed: lambdaProcessed,
+                lambda_response: lambdaResponse
             });
 
         } catch (error) {
@@ -513,9 +669,12 @@ router.post(
                 await client.query("ROLLBACK").catch(() => {});
             }
 
-            console.error("Create reservation error:", error.message);
+            console.error(
+                "Create reservation error:",
+                error.message
+            );
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to create reservation"
             });
@@ -528,7 +687,10 @@ router.post(
     }
 );
 
-// Get student's reservations
+// ==========================================
+// GET STUDENT RESERVATIONS
+// ==========================================
+
 router.get(
     "/reservations",
     authenticateToken,
@@ -571,7 +733,11 @@ router.get(
         }
     }
 );
-// Cancel a pending reservation
+
+// ==========================================
+// CANCEL PENDING RESERVATION
+// ==========================================
+
 router.patch(
     "/reservations/:reservationId/cancel",
     authenticateToken,
@@ -583,7 +749,7 @@ router.patch(
                  SET status = 'cancelled'
                  WHERE reservation_id = $1
                    AND student_id = $2
-                   AND status = 'pending'
+                   AND status IN ('pending', 'pending_payment')
                  RETURNING *`,
                 [req.params.reservationId, req.user.user_id]
             );
@@ -611,4 +777,5 @@ router.patch(
         }
     }
 );
+
 module.exports = router;

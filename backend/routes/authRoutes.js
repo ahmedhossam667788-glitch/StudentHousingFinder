@@ -1,6 +1,8 @@
+
 const express = require("express");
 const bcrypt = require("bcrypt");
 const pool = require("../config/db");
+const { sendUserToLambda } = require("../aws/userApiService");
 
 const router = express.Router();
 
@@ -71,21 +73,40 @@ router.post("/register", async (req, res) => {
             ]
         );
 
-        res.status(201).json({
+        const newUser = result.rows[0];
+
+        // Send user registration event to AWS Lambda
+        try {
+            await sendUserToLambda({
+                userId: newUser.user_id,
+                eventType: "USER_REGISTERED"
+            });
+
+            console.log("AWS user registration event sent successfully");
+
+        } catch (awsError) {
+            console.error(
+                "AWS user registration event failed:",
+                awsError.message
+            );
+        }
+
+        return res.status(201).json({
             success: true,
             message: "Account created successfully",
-            user: result.rows[0]
+            user: newUser
         });
 
     } catch (error) {
         console.error("Registration error:", error.message);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: "Registration failed"
         });
     }
 });
+
 // Login user
 router.post("/login", async (req, res) => {
     try {
@@ -146,7 +167,7 @@ router.post("/login", async (req, res) => {
         delete user.password_hash;
         delete user.account_status;
 
-        res.status(200).json({
+        return res.status(200).json({
             success: true,
             message: "Login successful",
             token,
@@ -156,10 +177,11 @@ router.post("/login", async (req, res) => {
     } catch (error) {
         console.error("Login error:", error.message);
 
-        res.status(500).json({
+        return res.status(500).json({
             success: false,
             message: "Login failed"
         });
     }
 });
+
 module.exports = router;

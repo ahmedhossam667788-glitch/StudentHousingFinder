@@ -401,3 +401,5090 @@ body {
 .book-room-button {
   width: 100%;
 }
+
+/* Admin Dashboard */
+
+.admin-dashboard {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 25px;
+  min-height: 85vh;
+}
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.admin-header h1 {
+  font-size: 32px;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+.admin-header p {
+  color: #64748b;
+}
+
+.admin-role {
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 10px 18px;
+  border-radius: 25px;
+  font-weight: 700;
+}
+
+.admin-dashboard > h2 {
+  color: #1e293b;
+  margin-bottom: 22px;
+  font-size: 22px;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 25px 20px;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.admin-stat-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 12px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  flex-shrink: 0;
+}
+
+.admin-stat-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.admin-stat-card h3 {
+  color: #172554;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+@media (max-width: 900px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .admin-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-listing-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.approve-button,
+.reject-button {
+  padding: 11px 22px;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.approve-button {
+  background: #15803d;
+}
+
+.reject-button {
+  background: #dc2626;
+}
+
+.approve-button:disabled,
+.reject-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-users-table-wrapper {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.admin-users-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-users-table th,
+.admin-users-table td {
+  padding: 15px;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.admin-users-table th {
+  background: #f8fafc;
+  color: #334155;
+}
+
+.user-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.user-status.active {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.user-status.suspended {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ================================
+   LANDLORD DASHBOARD
+================================ */
+
+.landlord-dashboard {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 40px 25px;
+  min-height: 85vh;
+}
+
+.landlord-dashboard .dashboard-header h1 {
+  color: #172554;
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.landlord-dashboard .dashboard-header p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.landlord-dashboard .listing-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.landlord-dashboard .listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+}
+
+.landlord-dashboard .listing-content {
+  padding: 23px;
+}
+
+.landlord-dashboard .listing-content h3 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.landlord-dashboard .listing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 20px;
+}
+
+.landlord-dashboard .listing-actions button {
+  flex: 1;
+  min-width: 110px;
+  padding: 11px 13px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.landlord-dashboard .listing-actions button:hover {
+  background: #1d4ed8;
+}
+
+.landlord-dashboard button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Landlord forms and sections */
+
+.landlord-dashboard .listing-form,
+.landlord-dashboard .section-manager {
+  background: white;
+  padding: 28px;
+  margin-bottom: 30px;
+  border-radius: 16px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.landlord-dashboard .listing-form label,
+.landlord-dashboard .section-manager label {
+  display: block;
+  margin: 16px 0 8px;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.landlord-dashboard .listing-form input,
+.landlord-dashboard .listing-form textarea,
+.landlord-dashboard .listing-form select,
+.landlord-dashboard .section-manager input,
+.landlord-dashboard .section-manager textarea,
+.landlord-dashboard .section-manager select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.landlord-dashboard .listing-form input:focus,
+.landlord-dashboard .listing-form textarea:focus,
+.landlord-dashboard .listing-form select:focus,
+.landlord-dashboard .section-manager input:focus,
+.landlord-dashboard .section-manager textarea:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.landlord-dashboard .listing-form button,
+.landlord-dashboard .section-manager button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.landlord-dashboard .section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+/* Images */
+
+.landlord-dashboard .listing-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.landlord-dashboard .listing-image-item {
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.landlord-dashboard .listing-image-item img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+/* Status messages */
+
+.landlord-dashboard .success-message {
+  padding: 13px 16px;
+  margin: 15px 0;
+  border-radius: 9px;
+  background: #dcfce7;
+  color: #166534;
+  font-weight: 600;
+}
+
+.landlord-dashboard .error-message {
+  padding: 13px 16px;
+  margin: 15px 0;
+  border-radius: 9px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 600;
+}
+
+/* Navigation */
+
+.student-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+}
+
+.student-nav button {
+  transition: transform 0.2s, background 0.2s;
+}
+
+.student-nav button:hover {
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .landlord-dashboard {
+    padding: 25px 15px;
+  }
+
+  .landlord-dashboard .dashboard-header h1 {
+    font-size: 27px;
+  }
+
+  .landlord-dashboard .listing-form,
+  .landlord-dashboard .section-manager {
+    padding: 20px;
+  }
+
+  .landlord-dashboard .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .landlord-dashboard .listing-actions {
+    flex-direction: column;
+  }
+
+  .landlord-dashboard .listing-actions button {
+    width: 100%;
+  }
+}
+
+/* =====================================
+   MAIN APPLICATION LAYOUT
+===================================== */
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+/* Sidebar */
+
+.app-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background: #172554;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 18px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 10px 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: #3b82f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.sidebar-brand h2 {
+  color: white;
+  font-size: 16px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.sidebar-brand span {
+  color: #93c5fd;
+  font-size: 12px;
+}
+
+/* User */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.user-avatar,
+.topbar-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.user-info,
+.topbar-profile > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.user-info strong {
+  color: white;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-info span {
+  color: #93c5fd;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+/* Navigation */
+
+.sidebar-section-label {
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  padding: 27px 12px 12px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #cbd5e1;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.09);
+  color: white;
+}
+
+.sidebar-link.active {
+  background: #2563eb;
+  color: white;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.sidebar-link-icon {
+  width: 22px;
+  font-size: 21px;
+  text-align: center;
+}
+
+/* Sidebar Bottom */
+
+.sidebar-bottom {
+  margin-top: auto;
+}
+
+.sidebar-logout {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  font-weight: 700;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.sidebar-logout:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.sidebar-bottom p {
+  color: #64748b;
+  font-size: 11px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* Main Content */
+
+.app-main {
+  width: calc(100% - 260px);
+  min-height: 100vh;
+  margin-left: 260px;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-topbar {
+  min-height: 95px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 18px 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.app-topbar h1 {
+  margin: 0 0 5px;
+  font-size: 23px;
+  font-weight: 800;
+  color: #172554;
+}
+
+.app-topbar p {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.topbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.topbar-profile strong {
+  color: #172033;
+  font-size: 13px;
+}
+
+.topbar-profile span {
+  color: #64748b;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+.app-content {
+  flex: 1;
+  padding: 25px 30px;
+  min-width: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .app-sidebar {
+    width: 215px;
+    min-width: 215px;
+  }
+
+  .app-main {
+    width: calc(100% - 215px);
+    margin-left: 215px;
+  }
+
+  .app-topbar {
+    padding: 18px 20px;
+  }
+
+  .app-content {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-layout {
+    display: block;
+  }
+
+  .app-sidebar {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+  }
+
+  .sidebar-brand {
+    padding-bottom: 15px;
+  }
+
+  .sidebar-user {
+    padding: 15px 10px;
+  }
+
+  .sidebar-section-label {
+    padding-top: 15px;
+  }
+
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .sidebar-link {
+    width: auto;
+    flex: 1;
+    justify-content: center;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-link-icon {
+    display: none;
+  }
+
+  .sidebar-bottom {
+    margin-top: 15px;
+  }
+
+  .sidebar-bottom p {
+    display: none;
+  }
+
+  .app-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .app-topbar {
+    min-height: 75px;
+    padding: 15px;
+  }
+
+  .app-topbar h1 {
+    font-size: 19px;
+  }
+
+  .topbar-profile {
+    display: none;
+  }
+
+  .app-content {
+    padding: 15px;
+  }
+}
+
+/* STUDENT DASHBOARD REDESIGN */
+
+.student-dashboard {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 10px 5px 35px;
+}
+
+.student-welcome {
+  min-height: 190px;
+  padding: 35px 40px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #172554, #1d4ed8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.welcome-label,
+.section-eyebrow {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-bottom: 12px;
+}
+
+.welcome-label {
+  color: #bfdbfe;
+}
+
+.student-welcome h2 {
+  color: white;
+  font-size: 29px;
+  margin: 0 0 10px;
+  font-weight: 800;
+}
+
+.student-welcome p {
+  color: #dbeafe;
+  font-size: 14px;
+  margin: 0;
+}
+
+.welcome-decoration {
+  font-size: 125px;
+  color: rgba(255, 255, 255, 0.13);
+  font-weight: 800;
+  line-height: 1;
+  padding-right: 25px;
+}
+
+.student-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0;
+}
+
+.student-stat-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.stat-icon {
+  width: 47px;
+  height: 47px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.student-stat-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.student-stat-card strong {
+  color: #172554;
+  font-size: 22px;
+}
+
+.student-stat-card div span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.search-panel {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 28px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-eyebrow {
+  color: #2563eb;
+  margin-bottom: 7px;
+}
+
+.section-heading h2 {
+  color: #172554;
+  font-size: 21px;
+  margin: 0 0 7px;
+}
+
+.section-heading p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.search-heading-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 30px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.filter-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-grid label,
+.booking-form label {
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.filter-grid input,
+.filter-grid select,
+.booking-form input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 12px;
+  border: 1px solid #dbe2ec;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #172033;
+  font-size: 13px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-grid input:focus,
+.filter-grid select:focus,
+.booking-form input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.search-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+
+.search-actions button,
+.book-room-button {
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 12px 22px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.search-actions button:hover,
+.book-room-button:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.search-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.results-count {
+  color: #1d4ed8;
+  background: #eff6ff;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.listing-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.listing-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.09);
+}
+
+.listing-image {
+  height: 190px;
+  position: relative;
+  background: #eaf0f8;
+  overflow: hidden;
+}
+
+.listing-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.listing-image-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.listing-price-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 8px 11px;
+  border-radius: 7px;
+  background: white;
+  color: #1d4ed8;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.listing-content {
+  padding: 17px;
+}
+
+.listing-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.listing-card-heading h3 {
+  color: #172554;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0 0 9px;
+}
+
+.favorite-icon-button {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #e2e8f0;
+  border-radius: 50%;
+  background: white;
+  color: #64748b;
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favorite-icon-button.is-favorite {
+  color: #e11d48;
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+.listing-address {
+  color: #64748b;
+  font-size: 12px;
+  margin: 0 0 14px;
+  line-height: 1.5;
+}
+
+.listing-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.listing-details span {
+  color: #475569;
+  background: #f1f5f9;
+  padding: 7px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.listing-landlord {
+  color: #64748b;
+  font-size: 11px;
+  margin: 0 0 15px;
+}
+
+.book-room-button {
+  width: 100%;
+}
+
+.empty-listings {
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 13px;
+  padding: 45px 20px;
+  text-align: center;
+}
+
+.empty-listings > span {
+  color: #94a3b8;
+  font-size: 45px;
+}
+
+.empty-listings h3 {
+  color: #172554;
+  font-size: 17px;
+  margin: 12px 0 7px;
+}
+
+.empty-listings p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.dashboard-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.booking-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(3px);
+}
+
+.booking-form {
+  width: 100%;
+  max-width: 430px;
+  background: white;
+  border-radius: 15px;
+  padding: 27px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.booking-form h2 {
+  color: #172554;
+  margin: 0;
+  font-size: 21px;
+}
+
+.booking-form p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.booking-form button {
+  min-height: 43px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+.booking-form button[type="button"] {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+@media (max-width: 1050px) {
+  .listings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .student-welcome {
+    padding: 25px;
+    min-height: 160px;
+  }
+
+  .student-welcome h2 {
+    font-size: 22px;
+  }
+
+  .welcome-decoration {
+    display: none;
+  }
+
+  .student-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .filter-grid,
+  .listings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .search-panel {
+    padding: 18px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+}
+
+/* MY FAVORITES PAGE */
+
+.favorites-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 10px 5px 35px;
+}
+
+.favorites-welcome {
+  min-height: 165px;
+  padding: 30px 38px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #172554, #1d4ed8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.favorites-welcome .section-eyebrow {
+  color: #bfdbfe;
+}
+
+.favorites-welcome h2 {
+  color: white;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.favorites-welcome p {
+  color: #dbeafe;
+  font-size: 13px;
+  margin: 0;
+}
+
+.favorites-welcome-icon {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 115px;
+  line-height: 1;
+  padding-right: 25px;
+}
+
+.favorites-summary {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  padding: 20px;
+  margin: 22px 0 28px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.favorites-summary-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: #fff1f2;
+  color: #e11d48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.favorites-summary div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.favorites-summary strong {
+  color: #172554;
+  font-size: 22px;
+}
+
+.favorites-summary span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.favorites-list-section {
+  width: 100%;
+}
+
+.remove-favorite-button {
+  width: 100%;
+  padding: 11px 15px;
+  border: 1px solid #fecdd3;
+  border-radius: 8px;
+  background: #fff1f2;
+  color: #be123c;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.remove-favorite-button:hover {
+  background: #e11d48;
+  color: white;
+}
+
+.remove-favorite-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-favorites {
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.empty-favorites-icon {
+  display: block;
+  color: #cbd5e1;
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.empty-favorites h3 {
+  color: #172554;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.empty-favorites p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.favorites-loading {
+  background: white;
+  border-radius: 12px;
+  padding: 35px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .favorites-welcome {
+    min-height: 145px;
+    padding: 24px;
+  }
+
+  .favorites-welcome h2 {
+    font-size: 22px;
+  }
+
+  .favorites-welcome-icon {
+    display: none;
+  }
+}
+
+/* MY RESERVATIONS PAGE */
+
+.reservations-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 10px 5px 35px;
+}
+
+.reservations-welcome {
+  min-height: 165px;
+  padding: 30px 38px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #172554, #1d4ed8);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.reservations-welcome .section-eyebrow {
+  color: #bfdbfe;
+}
+
+.reservations-welcome h2 {
+  color: white;
+  font-size: 27px;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.reservations-welcome p {
+  color: #dbeafe;
+  font-size: 13px;
+  margin: 0;
+}
+
+.reservations-welcome-icon {
+  color: rgba(255, 255, 255, 0.18);
+  font-size: 100px;
+  line-height: 1;
+  padding-right: 25px;
+}
+
+.reservation-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 22px 0 28px;
+}
+
+.reservation-stat-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.reservation-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #eff6ff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 23px;
+}
+
+.reservation-stat-icon.pending-icon {
+  background: #fffbeb;
+  color: #d97706;
+}
+
+.reservation-stat-icon.confirmed-icon {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.reservation-stat-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.reservation-stat-card strong {
+  color: #172554;
+  font-size: 22px;
+}
+
+.reservation-stat-card div span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.reservations-list-section {
+  width: 100%;
+}
+
+.reservations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reservation-card {
+  background: white;
+  border: 1px solid #e5eaf2;
+  border-radius: 13px;
+  padding: 23px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.reservation-card:hover {
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+
+.reservation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.reservation-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.reservation-title-row h2 {
+  color: #172554;
+  font-size: 18px;
+  margin: 0;
+}
+
+.reservation-address {
+  color: #64748b;
+  font-size: 12px;
+  margin: 0 0 20px;
+}
+
+.reservation-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 11px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-pending {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.status-confirmed {
+  background: #ecfdf5;
+  color: #047857;
+}
+
+.status-rejected {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.status-cancelled {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.reservation-details-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reservation-detail {
+  background: #f8fafc;
+  border: 1px solid #edf0f5;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.reservation-detail span {
+  color: #94a3b8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.reservation-detail strong {
+  color: #334155;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.reservation-actions {
+  min-width: 155px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.cancel-reservation-button {
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cancel-reservation-button:hover {
+  background: #dc2626;
+  color: white;
+}
+
+.cancel-reservation-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.empty-reservations {
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 14px;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+.empty-reservations-icon {
+  display: block;
+  color: #cbd5e1;
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.empty-reservations h3 {
+  color: #172554;
+  font-size: 18px;
+  margin: 0 0 8px;
+}
+
+.empty-reservations p {
+  color: #64748b;
+  font-size: 13px;
+  margin: 0;
+}
+
+.reservations-loading {
+  background: white;
+  border-radius: 12px;
+  padding: 35px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+@media (max-width: 1000px) {
+  .reservation-details-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reservation-card {
+    flex-direction: column;
+  }
+
+  .reservation-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 650px) {
+  .reservations-welcome {
+    min-height: 145px;
+    padding: 24px;
+  }
+
+  .reservations-welcome h2 {
+    font-size: 22px;
+  }
+
+  .reservations-welcome-icon {
+    display: none;
+  }
+
+  .reservation-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reservation-card {
+    padding: 17px;
+  }
+
+  .reservation-details-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ==============================
+   ADMIN DASHBOARD
+================================ */
+
+.admin-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.admin-welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 34px 38px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #30204f, #6941a5);
+  color: white;
+  box-shadow: 0 8px 24px rgba(48, 32, 79, 0.12);
+}
+
+.admin-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #d8c5ff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.admin-welcome h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+  font-weight: 750;
+}
+
+.admin-welcome p {
+  margin: 0;
+  color: #e4dafa;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-welcome-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 36px;
+}
+
+.admin-overview-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.admin-overview-heading h2 {
+  margin: 0 0 7px;
+  color: #211a30;
+  font-size: 21px;
+}
+
+.admin-overview-heading p {
+  margin: 0;
+  color: #898394;
+  font-size: 13px;
+}
+
+.admin-live-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #dcefe4;
+  border-radius: 30px;
+  background: #f0faf4;
+  color: #25834b;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.admin-live-label span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #35ae68;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 22px 18px;
+  border: 1px solid #eeeaf3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(35, 24, 54, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(35, 24, 54, 0.08);
+}
+
+.admin-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  font-size: 23px;
+}
+
+.admin-stat-icon.purple {
+  background: #f1eaff;
+}
+
+.admin-stat-icon.blue {
+  background: #e8f2ff;
+}
+
+.admin-stat-icon.orange {
+  background: #fff1e5;
+}
+
+.admin-stat-icon.green {
+  background: #e8f7ee;
+}
+
+.admin-stat-icon.yellow {
+  background: #fff7df;
+}
+
+.admin-stat-icon.red {
+  background: #ffebeb;
+}
+
+.admin-stat-content {
+  min-width: 0;
+}
+
+.admin-stat-content p {
+  margin: 0 0 8px;
+  color: #898394;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-stat-content h3 {
+  margin: 0;
+  color: #241c32;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.admin-dashboard-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #eae4f5;
+  border-radius: 15px;
+  background: #faf8fd;
+}
+
+.admin-note-icon {
+  font-size: 27px;
+}
+
+.admin-dashboard-note h3 {
+  margin: 0 0 7px;
+  color: #30204f;
+  font-size: 15px;
+}
+
+.admin-dashboard-note p {
+  margin: 0;
+  color: #777080;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 250px;
+  color: #777080;
+  font-size: 14px;
+}
+
+.loading-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid #eee8f5;
+  border-top-color: #6941a5;
+  border-radius: 50%;
+  animation: admin-spin 0.8s linear infinite;
+}
+
+@keyframes admin-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.admin-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid #f5d1d1;
+  border-radius: 12px;
+  background: #fff5f5;
+  color: #b42323;
+}
+
+.admin-error p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-welcome {
+    padding: 25px 20px;
+  }
+
+  .admin-welcome h1 {
+    font-size: 21px;
+  }
+
+  .admin-welcome-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 27px;
+  }
+
+  .admin-overview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .admin-stat-card {
+    padding: 18px;
+  }
+}
+
+/* ==============================
+   ADMIN MANAGE LISTINGS
+================================ */
+
+.manage-listings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+}
+
+.manage-listings-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px 38px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #30204f, #6941a5);
+  color: white;
+}
+
+.manage-listings-welcome h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+.manage-listings-welcome p {
+  max-width: 570px;
+  margin: 0;
+  color: #e4dafa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.manage-listings-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 36px;
+}
+
+.manage-listings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.manage-listings-heading h2 {
+  margin: 0 0 7px;
+  color: #241c32;
+  font-size: 21px;
+}
+
+.manage-listings-heading p {
+  margin: 0;
+  color: #898394;
+  font-size: 13px;
+}
+
+.pending-count {
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: #fff7df;
+  color: #a66a00;
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.admin-listing-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eeeaf3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(35, 24, 54, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-listing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(35, 24, 54, 0.08);
+}
+
+.admin-listing-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 20px;
+  border-bottom: 1px solid #f0edf3;
+  background: #fcfbfd;
+}
+
+.listing-pending-badge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #a66a00;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.listing-pending-badge span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e8a52a;
+}
+
+.listing-reference {
+  color: #9993a2;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.admin-listing-body {
+  flex: 1;
+  padding: 22px 20px;
+}
+
+.admin-listing-body h3 {
+  margin: 0 0 9px;
+  color: #261d35;
+  font-size: 19px;
+}
+
+.admin-listing-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 17px;
+  color: #85808e;
+  font-size: 13px;
+  line-height: 1.7;
+  line-clamp: 3;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.admin-listing-price {
+  margin-bottom: 20px;
+}
+
+.admin-listing-price strong {
+  color: #6840a3;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.admin-listing-price span {
+  color: #9993a2;
+  font-size: 12px;
+}
+
+.admin-listing-details {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #f0edf3;
+  border-bottom: 1px solid #f0edf3;
+}
+
+.admin-listing-details > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.admin-listing-details > div > span {
+  font-size: 17px;
+}
+
+.admin-listing-details p {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  color: #777080;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.admin-listing-details p strong {
+  color: #30283b;
+  font-size: 12px;
+}
+
+.admin-landlord-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.landlord-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0e9fb;
+  color: #6941a5;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.admin-landlord-info > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.admin-landlord-info strong {
+  color: #30283b;
+  font-size: 12px;
+}
+
+.admin-landlord-info span {
+  color: #9993a2;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.admin-listing-actions {
+  display: flex;
+  gap: 10px;
+  padding: 17px 20px;
+  border-top: 1px solid #f0edf3;
+  background: #fcfbfd;
+}
+
+.admin-listing-actions button {
+  flex: 1;
+  min-height: 42px;
+  padding: 10px 13px;
+  border: none;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.approve-button {
+  background: #e9f7ee;
+  color: #21834a;
+}
+
+.approve-button:hover:not(:disabled) {
+  background: #d5f0df;
+}
+
+.reject-button {
+  background: #fff0f0;
+  color: #c33c3c;
+}
+
+.reject-button:hover:not(:disabled) {
+  background: #ffe0e0;
+}
+
+.admin-listing-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.empty-admin-listings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 35px 20px;
+  border: 1px dashed #ded7e8;
+  border-radius: 16px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-admin-listings > div {
+  margin-bottom: 15px;
+  font-size: 42px;
+}
+
+.empty-admin-listings h2 {
+  margin: 0 0 9px;
+  color: #30204f;
+  font-size: 19px;
+}
+
+.empty-admin-listings p {
+  margin: 0 0 20px;
+  color: #898394;
+  font-size: 13px;
+}
+
+.empty-admin-listings button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 9px;
+  background: #6941a5;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .admin-listings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-listings-welcome {
+    padding: 25px 20px;
+  }
+
+  .manage-listings-welcome h1 {
+    font-size: 21px;
+  }
+
+  .manage-listings-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 27px;
+  }
+
+  .manage-listings-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-listing-actions {
+    flex-direction: column;
+  }
+}
+
+/* ==============================
+   ADMIN MANAGE USERS
+================================ */
+
+.manage-users-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+}
+
+.manage-users-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 34px 38px;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #30204f, #6941a5);
+  color: white;
+}
+
+.manage-users-welcome h1 {
+  margin: 0 0 10px;
+  font-size: 27px;
+}
+
+.manage-users-welcome p {
+  max-width: 570px;
+  margin: 0;
+  color: #e4dafa;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.manage-users-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 36px;
+}
+
+.manage-users-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.manage-user-stat {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid #eeeaf3;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(35, 24, 54, 0.035);
+}
+
+.manage-user-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  flex-shrink: 0;
+  border-radius: 13px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.manage-user-stat-icon.purple {
+  background: #f1eaff;
+}
+
+.manage-user-stat-icon.green {
+  background: #e8f7ee;
+  color: #21834a;
+}
+
+.manage-user-stat-icon.red {
+  background: #ffebeb;
+  color: #c33c3c;
+}
+
+.manage-user-stat p {
+  margin: 0 0 7px;
+  color: #898394;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.manage-user-stat h3 {
+  margin: 0;
+  color: #241c32;
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.manage-users-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid #eeeaf3;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(35, 24, 54, 0.035);
+}
+
+.manage-users-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.manage-users-heading h2 {
+  margin: 0 0 7px;
+  color: #241c32;
+  font-size: 20px;
+}
+
+.manage-users-heading p {
+  margin: 0;
+  color: #898394;
+  font-size: 13px;
+}
+
+.refresh-users-button {
+  padding: 10px 16px;
+  border: 1px solid #e5dced;
+  border-radius: 9px;
+  background: #faf8fd;
+  color: #6941a5;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.refresh-users-button:hover:not(:disabled) {
+  background: #f1eaff;
+}
+
+.refresh-users-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.manage-users-filters {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 170px 170px;
+  gap: 12px;
+}
+
+.users-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 14px;
+  border: 1px solid #e8e4ed;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.users-search span {
+  color: #8b8298;
+  font-size: 23px;
+}
+
+.users-search input {
+  width: 100%;
+  min-width: 0;
+  height: 43px;
+  border: none;
+  outline: none;
+  color: #30283b;
+  font-size: 12px;
+}
+
+.users-search input::placeholder {
+  color: #aaa4b1;
+}
+
+.manage-users-filters select {
+  width: 100%;
+  height: 43px;
+  padding: 0 12px;
+  border: 1px solid #e8e4ed;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #51495d;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-users-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #eeeaf3;
+  border-radius: 12px;
+}
+
+.admin-users-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-users-table th {
+  padding: 15px 16px;
+  background: #faf8fc;
+  color: #777080;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-users-table td {
+  padding: 15px 16px;
+  border-top: 1px solid #f0edf3;
+  color: #625b6c;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.admin-users-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.admin-users-table tbody tr:hover {
+  background: #fcfbfd;
+}
+
+.managed-user-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 190px;
+}
+
+.managed-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #f0e9fb;
+  color: #6941a5;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.managed-user-info > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.managed-user-info strong {
+  color: #30283b;
+  font-size: 12px;
+}
+
+.managed-user-info span {
+  color: #9993a2;
+  font-size: 11px;
+}
+
+.user-role-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.user-role-badge.student {
+  background: #eaf2ff;
+  color: #356bb2;
+}
+
+.user-role-badge.landlord {
+  background: #fff1e5;
+  color: #ad681f;
+}
+
+.user-role-badge.admin {
+  background: #f1eaff;
+  color: #6941a5;
+}
+
+.user-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: capitalize;
+}
+
+.user-status span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.user-status.active {
+  background: #e8f7ee;
+  color: #21834a;
+}
+
+.user-status.suspended {
+  background: #ffebeb;
+  color: #c33c3c;
+}
+
+.user-action-button {
+  min-width: 90px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.user-action-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.suspend-user-button {
+  background: #fff0f0;
+  color: #c33c3c;
+}
+
+.suspend-user-button:hover:not(:disabled) {
+  background: #ffe0e0;
+}
+
+.reactivate-user-button {
+  background: #e9f7ee;
+  color: #21834a;
+}
+
+.reactivate-user-button:hover:not(:disabled) {
+  background: #d5f0df;
+}
+
+.protected-user {
+  color: #6941a5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.empty-admin-users {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  text-align: center;
+}
+
+.empty-admin-users > div {
+  margin-bottom: 12px;
+  font-size: 38px;
+}
+
+.empty-admin-users h3 {
+  margin: 0 0 8px;
+  color: #30204f;
+  font-size: 18px;
+}
+
+.empty-admin-users p {
+  margin: 0;
+  color: #898394;
+  font-size: 13px;
+}
+
+.users-table-footer {
+  padding-top: 15px;
+  border-top: 1px solid #f0edf3;
+  color: #898394;
+  font-size: 11px;
+}
+
+@media (max-width: 900px) {
+  .manage-users-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .manage-users-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .users-search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .manage-users-welcome {
+    padding: 25px 20px;
+  }
+
+  .manage-users-welcome h1 {
+    font-size: 21px;
+  }
+
+  .manage-users-icon {
+    width: 55px;
+    height: 55px;
+    font-size: 27px;
+  }
+
+  .manage-users-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-users-section {
+    padding: 16px;
+  }
+
+  .manage-users-heading {
+    align-items: flex-start;
+  }
+
+  .manage-users-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .users-search {
+    grid-column: auto;
+  }
+}
+
+/* ==========================================
+   ADMIN APPROVAL HISTORY
+========================================== */
+
+.approval-history-page {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-bottom: 35px;
+}
+
+.approval-history-welcome {
+  background: linear-gradient(120deg, #24133f, #55318a);
+  color: #fff;
+  padding: 34px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.approval-history-welcome h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.approval-history-welcome p {
+  color: #e3d9f1;
+  max-width: 550px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.approval-history-icon {
+  font-size: 48px;
+  background: rgba(255, 255, 255, 0.13);
+  width: 85px;
+  height: 85px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.approval-history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.approval-stat-card {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 4px 15px rgba(30, 20, 50, 0.04);
+}
+
+.approval-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.approval-stat-icon.purple {
+  background: #f0e8ff;
+  color: #793bd1;
+}
+
+.approval-stat-icon.green {
+  background: #e5f8ed;
+  color: #16834a;
+}
+
+.approval-stat-icon.red {
+  background: #ffe9e9;
+  color: #d33b3b;
+}
+
+.approval-stat-card p {
+  color: #777181;
+  font-size: 13px;
+  margin: 0 0 7px;
+}
+
+.approval-stat-card h3 {
+  color: #211a2d;
+  font-size: 25px;
+  margin: 0;
+}
+
+.approval-history-section {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(30, 20, 50, 0.04);
+}
+
+.approval-history-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.approval-history-heading h2 {
+  color: #211a2d;
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+
+.approval-history-heading p {
+  color: #898392;
+  font-size: 13px;
+  margin: 0;
+}
+
+.approval-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.approval-history-filters button {
+  border: 1px solid #e8e4ee;
+  background: #fff;
+  color: #6e6878;
+  padding: 9px 17px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.approval-history-filters button:hover {
+  background: #f7f3fc;
+  border-color: #cbb6e9;
+}
+
+.approval-history-filters button.active-filter {
+  background: #673ab7;
+  border-color: #673ab7;
+  color: #fff;
+}
+
+.approval-history-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.approval-history-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 750px;
+}
+
+.approval-history-table th {
+  background: #f8f7fa;
+  color: #777181;
+  text-align: left;
+  padding: 15px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.approval-history-table td {
+  padding: 17px 15px;
+  border-bottom: 1px solid #f0eef3;
+  color: #514b5b;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.approval-history-table tbody tr:hover {
+  background: #fcfbfd;
+}
+
+.approval-listing-title {
+  display: block;
+  color: #282132;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.approval-record-id {
+  display: block;
+  color: #9993a1;
+  font-size: 11px;
+}
+
+.approval-decision-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.approval-decision-badge.decision-approved {
+  background: #e6f7ed;
+  color: #16834a;
+}
+
+.approval-decision-badge.decision-rejected {
+  background: #ffebeb;
+  color: #cf3636;
+}
+
+.approval-reason {
+  max-width: 220px;
+  line-height: 1.5;
+}
+
+.empty-approval-history {
+  text-align: center;
+  padding: 55px 20px;
+  background: #faf9fc;
+  border: 1px dashed #ded9e7;
+  border-radius: 14px;
+}
+
+.empty-approval-history > div {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.empty-approval-history h3 {
+  color: #30283a;
+  margin: 0 0 8px;
+}
+
+.empty-approval-history p {
+  color: #898392;
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.approval-history-footer {
+  padding-top: 16px;
+  color: #898392;
+  font-size: 12px;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .approval-history-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .approval-history-welcome {
+    padding: 24px;
+  }
+
+  .approval-history-welcome h1 {
+    font-size: 23px;
+  }
+
+  .approval-history-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 32px;
+  }
+
+  .approval-history-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .approval-history-section {
+    padding: 16px;
+  }
+
+  .approval-history-heading {
+    align-items: flex-start;
+  }
+
+  .approval-history-filters button {
+    flex: 1;
+  }
+}
+
+/* ==========================================
+   LANDLORD DASHBOARD
+========================================== */
+
+.landlord-dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding-bottom: 35px;
+}
+
+.landlord-welcome {
+  background: linear-gradient(120deg, #24133f, #55318a);
+  color: #fff;
+  padding: 34px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.landlord-eyebrow {
+  display: inline-block;
+  color: #a98ad8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.landlord-welcome h1 {
+  font-size: 29px;
+  margin: 12px 0 9px;
+}
+
+.landlord-welcome p {
+  color: #e3d9f1;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.landlord-add-button,
+.landlord-save-button {
+  background: #7544bd;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.landlord-add-button {
+  background: #fff;
+  color: #55318a;
+  white-space: nowrap;
+}
+
+.landlord-add-button:hover {
+  background: #f0e9fa;
+}
+
+.landlord-save-button:hover {
+  background: #6033a4;
+}
+
+.landlord-save-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.landlord-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.landlord-stat-card {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 15px rgba(30, 20, 50, 0.04);
+}
+
+.landlord-stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.landlord-stat-icon.purple {
+  background: #f0e8ff;
+  color: #793bd1;
+}
+
+.landlord-stat-icon.green {
+  background: #e5f8ed;
+  color: #16834a;
+}
+
+.landlord-stat-icon.orange {
+  background: #fff3df;
+  color: #c17b17;
+}
+
+.landlord-stat-icon.red {
+  background: #ffe9e9;
+  color: #d33b3b;
+}
+
+.landlord-stat-card p {
+  color: #777181;
+  font-size: 12px;
+  margin: 0 0 7px;
+}
+
+.landlord-stat-card h3 {
+  color: #211a2d;
+  font-size: 25px;
+  margin: 0;
+}
+
+.landlord-alert {
+  padding: 13px 17px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.landlord-alert-error {
+  background: #fff0f0;
+  color: #bd3030;
+  border: 1px solid #ffdada;
+}
+
+.landlord-alert-success {
+  background: #eaf8ef;
+  color: #197344;
+  border: 1px solid #ccebd7;
+}
+
+.landlord-panel,
+.landlord-listings-section {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(30, 20, 50, 0.04);
+}
+
+.landlord-panel-heading,
+.landlord-listings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.landlord-panel-heading h2,
+.landlord-listings-heading h2 {
+  color: #211a2d;
+  font-size: 22px;
+  margin: 8px 0 6px;
+}
+
+.landlord-panel-heading p,
+.landlord-listings-heading p {
+  color: #898392;
+  font-size: 13px;
+  margin: 0;
+}
+
+.landlord-close-button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ece8f0;
+  background: #faf9fc;
+  color: #716a7c;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.landlord-close-button:hover {
+  background: #f1eaf9;
+  color: #673ab7;
+}
+
+.landlord-listing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.landlord-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 19px;
+}
+
+.landlord-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.landlord-field-full {
+  grid-column: 1 / -1;
+}
+
+.landlord-field label {
+  color: #4f485a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.landlord-field input,
+.landlord-field textarea,
+.landlord-field select {
+  width: 100%;
+  border: 1px solid #e5e1eb;
+  border-radius: 9px;
+  padding: 12px 13px;
+  background: #fff;
+  color: #30283a;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.landlord-field input:focus,
+.landlord-field textarea:focus,
+.landlord-field select:focus {
+  border-color: #8b5acb;
+  box-shadow: 0 0 0 3px rgba(117, 68, 189, 0.09);
+}
+
+.landlord-field textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.landlord-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 17px;
+  border-top: 1px solid #f0edf3;
+}
+
+.landlord-cancel-button {
+  background: #f4f2f6;
+  color: #625b6c;
+  border: 1px solid #e8e4ed;
+  border-radius: 9px;
+  padding: 11px 19px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.landlord-cancel-button:hover {
+  background: #ebe7f0;
+}
+
+.landlord-upload-area {
+  border: 1px dashed #cfc3df;
+  background: #faf8fd;
+  border-radius: 15px;
+  padding: 28px;
+  text-align: center;
+  margin-bottom: 27px;
+}
+
+.landlord-upload-icon {
+  font-size: 35px;
+  margin-bottom: 8px;
+  color: #7544bd;
+}
+
+.landlord-upload-area h3 {
+  color: #30283a;
+  margin: 0 0 8px;
+}
+
+.landlord-upload-area p {
+  color: #898392;
+  font-size: 12px;
+  margin: 8px 0 15px;
+}
+
+.landlord-upload-area input[type="file"] {
+  display: block;
+  max-width: 100%;
+  margin: 15px auto;
+  color: #625b6c;
+  font-size: 12px;
+}
+
+.landlord-subheading {
+  color: #30283a;
+  font-size: 17px;
+  margin: 0 0 15px;
+}
+
+.landlord-images-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.landlord-image-card {
+  border: 1px solid #eceaf1;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.landlord-image-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  display: block;
+}
+
+.landlord-image-card button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  background: #fff0f0;
+  color: #c43b3b;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.landlord-image-card button:hover {
+  background: #ffdddd;
+}
+
+.landlord-availability-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: #faf9fc;
+  border: 1px solid #ece8f0;
+  border-radius: 13px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.landlord-availability-box h3 {
+  color: #30283a;
+  font-size: 15px;
+  margin: 0 0 7px;
+}
+
+.landlord-availability-box p {
+  color: #898392;
+  font-size: 12px;
+  margin: 0;
+}
+
+.landlord-availability-box strong {
+  color: #30283a;
+}
+
+.landlord-availability-badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.landlord-availability-badge.available {
+  background: #e5f8ed;
+  color: #16834a;
+}
+
+.landlord-availability-badge.unavailable {
+  background: #ffe9e9;
+  color: #d33b3b;
+}
+
+.landlord-period-section {
+  border-top: 1px solid #efedf2;
+  padding-top: 22px;
+  margin-top: 22px;
+}
+
+.landlord-period-section h3 {
+  color: #30283a;
+  font-size: 16px;
+  margin: 0 0 7px;
+}
+
+.landlord-period-section > p {
+  color: #898392;
+  font-size: 12px;
+  margin: 0 0 17px;
+}
+
+.landlord-period-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 13px;
+}
+
+.landlord-period-form .landlord-save-button {
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.landlord-period-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.landlord-period-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px;
+  border: 1px solid #eceaf1;
+  border-radius: 11px;
+  background: #fcfbfd;
+}
+
+.landlord-period-card strong {
+  color: #30283a;
+  font-size: 13px;
+}
+
+.landlord-period-card p {
+  color: #898392;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.landlord-period-card button {
+  border: 1px solid #ffdada;
+  background: #fff0f0;
+  color: #c43b3b;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.landlord-period-card button:hover {
+  background: #ffdddd;
+}
+
+.landlord-listings-heading {
+  margin-bottom: 22px;
+}
+
+.landlord-listing-count {
+  background: #f1eafa;
+  color: #673ab7;
+  padding: 8px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.landlord-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.landlord-listing-card {
+  border: 1px solid #eceaf1;
+  border-radius: 15px;
+  padding: 20px;
+  background: #fff;
+  transition: 0.2s;
+}
+
+.landlord-listing-card:hover {
+  border-color: #d6c5ed;
+  box-shadow: 0 7px 20px rgba(50, 30, 80, 0.06);
+  transform: translateY(-2px);
+}
+
+.landlord-listing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.landlord-room-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0e8ff;
+  color: #7544bd;
+  border-radius: 12px;
+  font-size: 24px;
+}
+
+.landlord-status-badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.landlord-status-badge.approved {
+  background: #e5f8ed;
+  color: #16834a;
+}
+
+.landlord-status-badge.pending {
+  background: #fff3df;
+  color: #b7791f;
+}
+
+.landlord-status-badge.rejected {
+  background: #ffe9e9;
+  color: #d33b3b;
+}
+
+.landlord-listing-card h3 {
+  color: #30283a;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+.landlord-listing-description {
+  color: #898392;
+  font-size: 12px;
+  line-height: 1.6;
+  min-height: 39px;
+  margin: 0 0 17px;
+}
+
+.landlord-listing-price {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-bottom: 15px;
+}
+
+.landlord-listing-price strong {
+  color: #673ab7;
+  font-size: 20px;
+}
+
+.landlord-listing-price span {
+  color: #898392;
+  font-size: 11px;
+}
+
+.landlord-listing-info {
+  border-top: 1px solid #f0edf3;
+  border-bottom: 1px solid #f0edf3;
+  padding: 12px 0;
+  margin-bottom: 15px;
+}
+
+.landlord-listing-info p {
+  color: #716a7c;
+  font-size: 11px;
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+.landlord-listing-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.landlord-listing-actions button {
+  padding: 10px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.landlord-edit-button {
+  grid-column: 1 / -1;
+  background: #f0e8ff;
+  color: #673ab7;
+  border: 1px solid #e4d5f8;
+}
+
+.landlord-edit-button:hover {
+  background: #e7dafa;
+}
+
+.landlord-manage-button {
+  background: #fff;
+  color: #625b6c;
+  border: 1px solid #e8e4ed;
+}
+
+.landlord-manage-button:hover {
+  background: #f7f3fc;
+  border-color: #cbb6e9;
+}
+
+.landlord-empty-state {
+  text-align: center;
+  padding: 35px 20px;
+  background: #faf9fc;
+  border: 1px dashed #ded9e7;
+  border-radius: 14px;
+}
+
+.landlord-empty-state > span {
+  display: block;
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.landlord-empty-state p {
+  color: #898392;
+  font-size: 13px;
+  margin: 0;
+}
+
+.landlord-no-listings h3 {
+  color: #30283a;
+  margin: 0 0 8px;
+}
+
+.landlord-no-listings p {
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.landlord-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #777181;
+}
+
+.landlord-loading p {
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .landlord-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landlord-period-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landlord-listings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .landlord-welcome {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .landlord-welcome h1 {
+    font-size: 23px;
+  }
+
+  .landlord-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .landlord-stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .landlord-stat-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+  }
+
+  .landlord-stat-card h3 {
+    font-size: 21px;
+  }
+
+  .landlord-panel,
+  .landlord-listings-section {
+    padding: 17px;
+  }
+
+  .landlord-form-grid,
+  .landlord-period-form {
+    grid-template-columns: 1fr;
+  }
+
+  .landlord-field-full {
+    grid-column: auto;
+  }
+
+  .landlord-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .landlord-form-actions button {
+    width: 100%;
+  }
+
+  .landlord-availability-box {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .landlord-availability-box button {
+    width: 100%;
+  }
+
+  .landlord-listing-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .landlord-edit-button {
+    grid-column: auto;
+  }
+
+  .landlord-panel-heading h2,
+  .landlord-listings-heading h2 {
+    font-size: 19px;
+  }
+}
+
+/* ==========================================
+   LANDLORD RESERVATIONS PAGE
+========================================== */
+
+.landlord-reservations-page {
+  width: 100%;
+  padding: 10px 4px 30px;
+}
+
+.landlord-reservations-welcome {
+  background: linear-gradient(120deg, #30205c, #6941a5);
+  color: #fff;
+  border-radius: 18px;
+  padding: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.landlord-reservations-welcome .landlord-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.landlord-reservations-welcome h1 {
+  font-size: 29px;
+  margin: 10px 0;
+}
+
+.landlord-reservations-welcome p {
+  margin: 0;
+  color: #e8defb;
+  font-size: 14px;
+}
+
+.landlord-reservations-icon {
+  font-size: 55px;
+  background: rgba(255, 255, 255, 0.13);
+  width: 90px;
+  height: 90px;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.landlord-reservation-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.landlord-reservation-stat {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 3px 12px rgba(30, 20, 60, 0.035);
+}
+
+.landlord-stat-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 21px;
+}
+
+.landlord-stat-icon.purple {
+  background: #f0eaff;
+  color: #7546c8;
+}
+
+.landlord-stat-icon.orange {
+  background: #fff2df;
+  color: #d58a27;
+}
+
+.landlord-stat-icon.green {
+  background: #e4f7ec;
+  color: #24965a;
+}
+
+.landlord-stat-icon.red {
+  background: #ffe9e9;
+  color: #d64c4c;
+}
+
+.landlord-reservation-stat p {
+  margin: 0 0 6px;
+  color: #777384;
+  font-size: 12px;
+}
+
+.landlord-reservation-stat h3 {
+  margin: 0;
+  font-size: 25px;
+  color: #211a31;
+}
+
+.landlord-reservations-section {
+  background: #fff;
+  border: 1px solid #eceaf1;
+  border-radius: 17px;
+  padding: 25px;
+}
+
+.landlord-reservations-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.landlord-reservations-heading h2 {
+  margin: 0 0 7px;
+  font-size: 20px;
+  color: #211a31;
+}
+
+.landlord-reservations-heading p {
+  margin: 0;
+  font-size: 13px;
+  color: #888394;
+}
+
+.landlord-refresh-button {
+  background: #f2edfc;
+  color: #6740a4;
+  border: 1px solid #e5daf9;
+  border-radius: 9px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.landlord-refresh-button:hover {
+  background: #e9defb;
+}
+
+.landlord-refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.landlord-reservation-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid #eeeaf3;
+  padding-bottom: 17px;
+}
+
+.landlord-reservation-filters button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #f7f6f9;
+  color: #777384;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.landlord-reservation-filters button span {
+  background: #eae7ef;
+  color: #625c6d;
+  border-radius: 20px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+.landlord-reservation-filters button.active-filter {
+  background: #eee7fc;
+  color: #6840a5;
+  border-color: #dfd0fa;
+}
+
+.landlord-reservation-filters button.active-filter span {
+  background: #d9c7fa;
+  color: #53318b;
+}
+
+.landlord-reservations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.landlord-reservation-card {
+  border: 1px solid #eceaf1;
+  border-radius: 14px;
+  padding: 20px;
+  background: #fff;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.landlord-reservation-card:hover {
+  box-shadow: 0 7px 22px rgba(40, 25, 75, 0.07);
+  transform: translateY(-2px);
+}
+
+.landlord-reservation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.landlord-reservation-room-icon {
+  width: 42px;
+  height: 42px;
+  background: #f0eaff;
+  color: #7045b4;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.landlord-reservation-status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.landlord-reservation-status.pending {
+  color: #a96a0d;
+  background: #fff2d9;
+}
+
+.landlord-reservation-status.confirmed {
+  color: #16834b;
+  background: #e2f7eb;
+}
+
+.landlord-reservation-status.rejected,
+.landlord-reservation-status.cancelled {
+  color: #c04444;
+  background: #ffe8e8;
+}
+
+.landlord-reservation-card h3 {
+  font-size: 17px;
+  color: #241c35;
+  margin: 0 0 17px;
+}
+
+.landlord-reservation-student {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 17px;
+  border-bottom: 1px solid #f0edf3;
+}
+
+.landlord-student-avatar {
+  width: 39px;
+  height: 39px;
+  background: #eee8fa;
+  color: #6840a5;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.landlord-reservation-student strong,
+.landlord-reservation-student span {
+  display: block;
+}
+
+.landlord-reservation-student strong {
+  color: #30283e;
+  font-size: 13px;
+}
+
+.landlord-reservation-student span {
+  color: #9892a0;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.landlord-reservation-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 12px;
+  padding: 18px 0;
+}
+
+.landlord-reservation-details div {
+  min-width: 0;
+}
+
+.landlord-reservation-details span,
+.landlord-reservation-details strong {
+  display: block;
+}
+
+.landlord-reservation-details span {
+  color: #9993a1;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.landlord-reservation-details strong {
+  color: #40384c;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.landlord-reservation-actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #f0edf3;
+}
+
+.landlord-reservation-actions button {
+  flex: 1;
+  border: none;
+  border-radius: 9px;
+  padding: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.landlord-confirm-button {
+  background: #e3f6eb;
+  color: #19864e;
+}
+
+.landlord-confirm-button:hover {
+  background: #ccefd9;
+}
+
+.landlord-reject-button {
+  background: #fff0f0;
+  color: #c44949;
+}
+
+.landlord-reject-button:hover {
+  background: #ffdddd;
+}
+
+.landlord-reservation-actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.landlord-reservation-final-status {
+  border-top: 1px solid #f0edf3;
+  padding-top: 15px;
+  color: #777184;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.landlord-reservations-footer {
+  margin-top: 20px;
+  color: #918b9a;
+  font-size: 12px;
+  text-align: right;
+}
+
+.landlord-reservations-empty {
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.landlord-reservations-empty > span {
+  font-size: 42px;
+}
+
+.landlord-reservations-empty h3 {
+  color: #30283e;
+  margin: 14px 0 7px;
+}
+
+.landlord-reservations-empty p {
+  color: #918b9a;
+  font-size: 13px;
+}
+
+.landlord-alert {
+  padding: 13px 16px;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+
+.landlord-alert-error {
+  background: #fff0f0;
+  color: #bd4141;
+  border: 1px solid #f6d5d5;
+}
+
+.landlord-alert-success {
+  background: #eaf8ef;
+  color: #21834d;
+  border: 1px solid #d1efdc;
+}
+
+.landlord-loading {
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #777184;
+}
+
+.loading-spinner {
+  width: 35px;
+  height: 35px;
+  border: 3px solid #e9e2f4;
+  border-top-color: #7045b4;
+  border-radius: 50%;
+  animation: landlord-spin 0.8s linear infinite;
+}
+
+@keyframes landlord-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .landlord-reservation-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .landlord-reservations-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .landlord-reservations-welcome {
+    padding: 23px;
+  }
+
+  .landlord-reservations-welcome h1 {
+    font-size: 23px;
+  }
+
+  .landlord-reservations-icon {
+    width: 65px;
+    height: 65px;
+    font-size: 35px;
+  }
+
+  .landlord-reservations-section {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 480px) {
+  .landlord-reservation-stats {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .landlord-reservation-stat {
+    padding: 13px;
+    gap: 9px;
+  }
+
+  .landlord-stat-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 17px;
+  }
+
+  .landlord-reservation-stat h3 {
+    font-size: 21px;
+  }
+
+  .landlord-reservations-welcome {
+    padding: 19px;
+  }
+
+  .landlord-reservations-icon {
+    display: none;
+  }
+
+  .landlord-reservations-heading {
+    align-items: flex-start;
+  }
+}
+
+/* Admin Listing Image Gallery */
+
+.admin-listing-gallery {
+  width: 100%;
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  background: #f1eef5;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.admin-listing-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.admin-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 15, 30, 0.65);
+  color: white;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.admin-gallery-arrow:hover {
+  background: rgba(20, 15, 30, 0.9);
+}
+
+.admin-gallery-prev {
+  left: 10px;
+}
+
+.admin-gallery-next {
+  right: 10px;
+}
+
+.admin-gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: white;
+  background: rgba(20, 15, 30, 0.7);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-gallery-empty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #91899e;
+}
+
+.admin-gallery-empty span {
+  font-size: 42px;
+}
+
+.admin-gallery-empty p {
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .admin-listing-gallery {
+    height: 200px;
+  }
+}
+
+/* Student Listing Image Gallery */
+
+.student-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(20, 15, 30, 0.65);
+  color: white;
+  font-size: 27px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s;
+  z-index: 2;
+}
+
+.student-gallery-arrow:hover {
+  background: rgba(20, 15, 30, 0.9);
+}
+
+.student-gallery-prev {
+  left: 10px;
+}
+
+.student-gallery-next {
+  right: 10px;
+}
+
+.student-gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 5px 10px;
+  border-radius: 20px;
+  color: white;
+  background: rgba(20, 15, 30, 0.7);
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 2;
+}
+
+/* =====================================
+   ROOM DETAILS PAGE
+===================================== */
+
+.room-details-page {
+  width: 100%;
+  animation: roomPageEnter 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes roomPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.985);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.room-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  margin-bottom: 25px;
+  border: 1px solid #e7e2ec;
+  border-radius: 12px;
+  background: white;
+  color: #5e526b;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.room-back-button:hover {
+  color: #8d43d8;
+  border-color: #b88ae4;
+  transform: translateX(-4px);
+}
+
+.room-details-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  margin-bottom: 25px;
+  border: 1px solid #eee7f5;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #fff 0%, #f8f2ff 100%);
+  box-shadow: 0 12px 35px rgba(55, 30, 75, 0.045);
+  animation: roomSectionEnter 0.8s 0.1s both;
+}
+
+.room-details-heading h1 {
+  margin: 10px 0;
+  color: #21152e;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 800;
+}
+
+.room-details-address {
+  margin: 0;
+  color: #82778d;
+  font-size: 14px;
+}
+
+.room-details-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.room-details-price strong {
+  color: #8e43d6;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.room-details-price span {
+  color: #92889b;
+  font-size: 13px;
+}
+
+.room-details-gallery {
+  margin-bottom: 28px;
+  animation: roomSectionEnter 0.85s 0.18s both;
+}
+
+.room-main-image {
+  position: relative;
+  width: 100%;
+  height: 430px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #eee9f2;
+  box-shadow: 0 15px 40px rgba(30, 20, 40, 0.09);
+}
+
+.room-main-image > img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  animation: roomImageEnter 0.55s ease both;
+}
+
+@keyframes roomImageEnter {
+  from {
+    opacity: 0.5;
+    transform: scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.room-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #382347;
+  font-size: 30px;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: all 0.25s ease;
+}
+
+.room-gallery-arrow:hover {
+  background: #9348dc;
+  color: white;
+  scale: 1.08;
+}
+
+.room-gallery-prev {
+  left: 20px;
+}
+
+.room-gallery-next {
+  right: 20px;
+}
+
+.room-gallery-counter {
+  position: absolute;
+  right: 20px;
+  bottom: 18px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: rgba(20, 15, 28, 0.72);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.room-no-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #8e819b;
+}
+
+.room-no-image span {
+  font-size: 55px;
+}
+
+.room-no-image p {
+  margin-top: 10px;
+}
+
+.room-thumbnail-list {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.room-thumbnail {
+  flex: 0 0 105px;
+  height: 75px;
+  padding: 3px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 11px;
+  background: white;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.room-thumbnail.active {
+  border-color: #9348dc;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(147, 72, 220, 0.2);
+}
+
+.room-thumbnail img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.room-details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 25px;
+}
+
+.room-details-main {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.room-info-card,
+.room-booking-card {
+  padding: 27px;
+  border: 1px solid #eee8f3;
+  border-radius: 19px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(45, 25, 65, 0.04);
+  animation: roomSectionEnter 0.8s 0.25s both;
+}
+
+@keyframes roomSectionEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.room-info-card h2,
+.room-booking-card h2 {
+  margin: 9px 0 17px;
+  color: #251932;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.room-description {
+  color: #746a7e;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.room-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.room-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 16px;
+  border: 1px solid #f0eaf5;
+  border-radius: 13px;
+  background: #fcfaff;
+}
+
+.room-info-item span {
+  color: #92879e;
+  font-size: 12px;
+}
+
+.room-info-item strong {
+  color: #392548;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.room-map-container {
+  width: 100%;
+  height: 320px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid #e9e3ef;
+  border-radius: 15px;
+  background: #f5f2f7;
+}
+
+.room-map-container iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.room-map-unavailable {
+  padding: 25px;
+  margin-top: 15px;
+  border-radius: 12px;
+  background: #faf7fc;
+  color: #82778d;
+  text-align: center;
+  font-size: 14px;
+}
+
+.room-booking-card {
+  position: sticky;
+  top: 25px;
+  animation-delay: 0.35s;
+}
+
+.room-booking-card > p {
+  color: #82778d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.booking-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 18px 0;
+  margin: 15px 0;
+  border-top: 1px solid #f0eaf5;
+  border-bottom: 1px solid #f0eaf5;
+}
+
+.booking-price strong {
+  color: #8e43d6;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.booking-price span {
+  color: #92889b;
+  font-size: 13px;
+}
+
+.room-booking-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.room-booking-card label {
+  color: #4b3d57;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.room-booking-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e8e1ed;
+  border-radius: 10px;
+  outline: none;
+  background: #fff;
+  color: #33233f;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.room-booking-card input:focus {
+  border-color: #a66bdb;
+  box-shadow: 0 0 0 3px rgba(147, 72, 220, 0.1);
+}
+
+.room-submit-booking {
+  width: 100%;
+  padding: 15px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #8540c7, #aa58e7);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(142, 67, 214, 0.2);
+  transition: all 0.25s ease;
+}
+
+.room-submit-booking:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 11px 24px rgba(142, 67, 214, 0.3);
+}
+
+.room-submit-booking:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.room-booking-error,
+.room-booking-success {
+  padding: 12px;
+  border-radius: 9px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.room-booking-error {
+  background: #fff0f0;
+  color: #bd3333;
+}
+
+.room-booking-success {
+  background: #edfff4;
+  color: #21834c;
+}
+
+.room-booking-card .booking-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =====================================
+   ROOM DETAILS RESPONSIVE
+===================================== */
+
+@media (max-width: 1050px) {
+  .room-details-layout {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 18px;
+  }
+
+  .room-info-card,
+  .room-booking-card {
+    padding: 21px;
+  }
+}
+
+@media (max-width: 800px) {
+  .room-details-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .room-booking-card {
+    position: static;
+  }
+
+  .room-main-image {
+    height: 350px;
+  }
+}
+
+@media (max-width: 550px) {
+  .room-details-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .room-details-price {
+    align-items: flex-start;
+  }
+
+  .room-main-image {
+    height: 260px;
+  }
+
+  .room-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .room-info-card,
+  .room-booking-card {
+    padding: 19px;
+  }
+
+  .room-gallery-arrow {
+    width: 38px;
+    height: 38px;
+    font-size: 25px;
+  }
+
+  .room-map-container {
+    height: 250px;
+  }
+}
+
+/* Payment Result Page */
+
+.payment-result-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f5f7fb;
+}
+
+.payment-result-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 30px;
+  background: #ffffff;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.payment-result-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #eef2ff;
+  color: #334155;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.payment-result-card h1 {
+  margin-bottom: 14px;
+  color: #1e293b;
+  font-size: 26px;
+}
+
+.payment-result-card p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.payment-reservation-id {
+  margin-top: 18px;
+  font-weight: 600;
+}
+
+.payment-result-card button {
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.payment-result-card button:hover {
+  background: #1d4ed8;
+}
+

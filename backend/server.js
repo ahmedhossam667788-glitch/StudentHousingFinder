@@ -12,12 +12,19 @@ const authRoutes = require("./routes/authRoutes");
 const studentRoutes = require("./routes/studentRoutes");
 const landlordRoutes = require("./routes/landlordRoutes");
 const adminRoutes = require("./routes/adminRoutes");
-
+const paymentRoutes = require("./routes/paymentRoutes.js");
+app.use("/api/payments", paymentRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/landlord", landlordRoutes);
 app.use("/api/student", studentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/universities", universityRoutes);
+const landlordReservationRoutes = require("./routes/landlordReservationRoutes");
+app.use("/api/landlord", landlordReservationRoutes);
+const landlordAvailabilityRoutes = require("./routes/landlordAvailabilityRoutes");
+app.use("/api/landlord", landlordAvailabilityRoutes);
+const landlordImageRoutes = require("./routes/landlordImageRoutes");
+app.use("/api/landlord", landlordImageRoutes);
 app.get("/", (req, res) => {
     res.json({
         message: "Student Housing Finder API is running!"

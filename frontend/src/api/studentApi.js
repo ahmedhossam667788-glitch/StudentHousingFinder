@@ -45,6 +45,7 @@ export const removeStudentFavorite = async (listingId, token) => {
 
   return response.data
 }
+
 export const getStudentFavoriteListings = async (token) => {
   const response = await api.get('/student/favorites', {
     headers: {
@@ -83,6 +84,34 @@ export const cancelStudentReservation = async (reservationId, token) => {
   const response = await api.patch(
     `/student/reservations/${reservationId}/cancel`,
     {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  return response.data
+}
+
+export const createPaymentCheckout = async (reservationId, token) => {
+  const response = await api.post(
+    `/payments/reservations/${reservationId}/checkout`,
+    {},
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  return response.data
+}
+
+// Verify payment with the backend
+export const verifyStudentPayment = async (reservationId, token) => {
+  const response = await api.get(
+    `/payments/reservations/${reservationId}/verify`,
     {
       headers: {
         Authorization: `Bearer ${token}`,

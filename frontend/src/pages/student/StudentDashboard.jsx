@@ -8,17 +8,14 @@ import {
   getStudentFavorites,
   addStudentFavorite,
   removeStudentFavorite,
-  createStudentReservation,
 } from '../../api/studentApi'
 
-function StudentDashboard({ user }) {
+function StudentDashboard({ user, onViewRoom }) {
   const [universities, setUniversities] = useState([])
   const [listings, setListings] = useState([])
   const [favorites, setFavorites] = useState([])
-
   const [favoriteLoading, setFavoriteLoading] = useState(null)
-  const [selectedListing, setSelectedListing] = useState(null)
-  const [bookingLoading, setBookingLoading] = useState(false)
+  const [imageIndexes, setImageIndexes] = useState({})
 
   const [filters, setFilters] = useState({
     university_id: user.university_id || '',
@@ -31,7 +28,6 @@ function StudentDashboard({ user }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  // Load universities
   useEffect(() => {
     const fetchUniversities = async () => {
       try {
@@ -45,13 +41,11 @@ function StudentDashboard({ user }) {
     fetchUniversities()
   }, [])
 
-  // Load favorites
   useEffect(() => {
     const fetchFavorites = async () => {
       try {
         const token = localStorage.getItem('token')
         const data = await getStudentFavorites(token)
-
         setFavorites(data.favorites || [])
       } catch (err) {
         console.error('Failed to load favorites:', err)
@@ -61,15 +55,13 @@ function StudentDashboard({ user }) {
     fetchFavorites()
   }, [])
 
-  // Handle filter changes
   const handleChange = (e) => {
-    setFilters({
-      ...filters,
+    setFilters((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    })
+    }))
   }
 
-  // Search listings
   const handleSearch = async (e) => {
     e.preventDefault()
     setLoading(true)
@@ -79,27 +71,39 @@ function StudentDashboard({ user }) {
       const token = localStorage.getItem('token')
 
       const searchFilters = Object.fromEntries(
-        Object.entries(filters).filter(
-          ([, value]) => value !== ''
-        )
+        Object.entries(filters).filter(([, value]) => value !== '')
       )
 
       const data = await getStudentListings(searchFilters, token)
+
       setListings(data.listings || [])
+      setImageIndexes({})
     } catch (err) {
-      setError(
-        err.response?.data?.message || 'Failed to search listings'
-      )
+      setError(err.response?.data?.message || 'Failed to search listings')
     } finally {
       setLoading(false)
     }
   }
 
-  // Add or remove favorite
+  const changeImage = (listingId, direction, totalImages) => {
+    if (totalImages <= 1) return
+
+    setImageIndexes((prev) => {
+      const currentIndex = prev[listingId] || 0
+
+      const nextIndex =
+        (currentIndex + direction + totalImages) % totalImages
+
+      return {
+        ...prev,
+        [listingId]: nextIndex,
+      }
+    })
+  }
+
   const handleToggleFavorite = async (listingId) => {
     const isFavorite = favorites.some(
-      (favorite) =>
-        Number(favorite.listing_id) === Number(listingId)
+      (favorite) => Number(favorite.listing_id) === Number(listingId)
     )
 
     setFavoriteLoading(listingId)
@@ -125,216 +129,195 @@ function StudentDashboard({ user }) {
         ])
       }
     } catch (err) {
-      alert(
-        err.response?.data?.message ||
-        'Failed to update favorites'
-      )
+      alert(err.response?.data?.message || 'Failed to update favorites')
     } finally {
       setFavoriteLoading(null)
-    }
-  }
-
-  // Submit room reservation
-  const handleBooking = async (e) => {
-    e.preventDefault()
-
-    const formData = new FormData(e.currentTarget)
-
-    const startDate = formData.get('start_date')
-    const endDate = formData.get('end_date')
-
-    if (endDate <= startDate) {
-      alert('End date must be after start date.')
-      return
-    }
-
-    setBookingLoading(true)
-
-    try {
-      const token = localStorage.getItem('token')
-
-      await createStudentReservation(
-        {
-          listing_id: selectedListing.listing_id,
-          start_date: startDate,
-          end_date: endDate,
-        },
-        token
-      )
-
-      alert('Reservation request submitted successfully!')
-
-      setSelectedListing(null)
-    } catch (err) {
-      alert(
-        err.response?.data?.message ||
-        'Failed to submit reservation'
-      )
-    } finally {
-      setBookingLoading(false)
     }
   }
 
   return (
     <main className="student-dashboard">
 
-      <header className="dashboard-header">
+      <section className="student-welcome">
         <div>
-          <h1>Find Your Student Home</h1>
-          <p>Discover available rooms near your university.</p>
+          <span className="welcome-label">STUDENT PORTAL</span>
+          <h2>Find your perfect student home</h2>
+          <p>
+            Explore comfortable and affordable rooms near your university.
+          </p>
         </div>
 
-        <span>Welcome, {user.full_name}</span>
-      </header>
+        <div className="welcome-decoration">⌂</div>
+      </section>
 
-      {/* Search Filters */}
-      <form className="search-panel" onSubmit={handleSearch}>
-        <h2>Find Accommodation</h2>
+      <section className="student-stats">
 
-        <div className="filter-grid">
-
+        <div className="student-stat-card">
+          <span className="stat-icon">⌂</span>
           <div>
-            <label>University</label>
-
-            <select
-              name="university_id"
-              value={filters.university_id}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Select university</option>
-
-              {universities.map((university) => (
-                <option
-                  key={university.university_id}
-                  value={university.university_id}
-                >
-                  {university.university_name}
-                </option>
-              ))}
-            </select>
+            <strong>{listings.length}</strong>
+            <span>Rooms Found</span>
           </div>
-
-          <div>
-            <label>Maximum Distance (KM)</label>
-
-            <input
-              type="number"
-              name="max_distance"
-              min="0"
-              step="0.5"
-              value={filters.max_distance}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div>
-            <label>Minimum Price</label>
-
-            <input
-              type="number"
-              name="min_price"
-              min="0"
-              placeholder="Any"
-              value={filters.min_price}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div>
-            <label>Maximum Price</label>
-
-            <input
-              type="number"
-              name="max_price"
-              min="0"
-              placeholder="Any"
-              value={filters.max_price}
-              onChange={handleChange}
-            />
-          </div>
-
-          <div>
-            <label>Gender Policy</label>
-
-            <select
-              name="gender_policy"
-              value={filters.gender_policy}
-              onChange={handleChange}
-            >
-              <option value="">All</option>
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-              <option value="any">Any</option>
-            </select>
-          </div>
-
         </div>
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Searching...' : 'Search Rooms'}
-        </button>
-      </form>
+        <div className="student-stat-card">
+          <span className="stat-icon">♡</span>
+          <div>
+            <strong>{favorites.length}</strong>
+            <span>Saved Favorites</span>
+          </div>
+        </div>
+
+        <div className="student-stat-card">
+          <span className="stat-icon">⌖</span>
+          <div>
+            <strong>{filters.max_distance || '—'} KM</strong>
+            <span>Search Radius</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section className="search-panel">
+
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">
+              DISCOVER ACCOMMODATION
+            </span>
+            <h2>Find a room</h2>
+            <p>
+              Choose your preferences to find suitable accommodation.
+            </p>
+          </div>
+
+          <span className="search-heading-icon">⌕</span>
+        </div>
+
+        <form onSubmit={handleSearch}>
+
+          <div className="filter-grid">
+
+            <div>
+              <label>University</label>
+
+              <select
+                name="university_id"
+                value={filters.university_id}
+                onChange={handleChange}
+                required
+              >
+                <option value="">Select university</option>
+
+                {universities.map((university) => (
+                  <option
+                    key={university.university_id}
+                    value={university.university_id}
+                  >
+                    {university.university_name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label>Maximum Distance (KM)</label>
+
+              <input
+                type="number"
+                name="max_distance"
+                min="0"
+                step="0.5"
+                value={filters.max_distance}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div>
+              <label>Minimum Price (EGP)</label>
+
+              <input
+                type="number"
+                name="min_price"
+                min="0"
+                placeholder="Any price"
+                value={filters.min_price}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div>
+              <label>Maximum Price (EGP)</label>
+
+              <input
+                type="number"
+                name="max_price"
+                min="0"
+                placeholder="Any price"
+                value={filters.max_price}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div>
+              <label>Gender Policy</label>
+
+              <select
+                name="gender_policy"
+                value={filters.gender_policy}
+                onChange={handleChange}
+              >
+                <option value="">All policies</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="any">Any</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div className="search-actions">
+            <button type="submit" disabled={loading}>
+              {loading ? 'Searching...' : '⌕  Search Rooms'}
+            </button>
+          </div>
+
+        </form>
+      </section>
 
       {error && (
         <p className="dashboard-error">{error}</p>
       )}
 
-      {/* Booking Form */}
-      {selectedListing && (
-        <div className="booking-modal">
-          <form
-            className="booking-form"
-            onSubmit={handleBooking}
-          >
-            <h2>Book {selectedListing.title}</h2>
-
-            <label>Start Date</label>
-
-            <input
-              type="date"
-              name="start_date"
-              min={new Date().toLocaleDateString('en-CA')}
-              required
-            />
-
-            <label>End Date</label>
-
-            <input
-              type="date"
-              name="end_date"
-              min={new Date().toLocaleDateString('en-CA')}
-              required
-            />
-
-            <button
-              type="submit"
-              disabled={bookingLoading}
-            >
-              {bookingLoading
-                ? 'Submitting...'
-                : 'Submit Reservation'}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setSelectedListing(null)}
-              disabled={bookingLoading}
-            >
-              Cancel
-            </button>
-
-          </form>
-        </div>
-      )}
-
-      {/* Available Rooms */}
       <section className="listings-section">
-        <h2>Available Rooms</h2>
+
+        <div className="section-heading">
+          <div>
+            <span className="section-eyebrow">YOUR NEXT HOME</span>
+            <h2>Available Rooms</h2>
+            <p>
+              Accommodation matching your search preferences.
+            </p>
+          </div>
+
+          <span className="results-count">
+            {listings.length} results
+          </span>
+        </div>
 
         {listings.length === 0 ? (
-          <p>No rooms found. Try changing your search filters.</p>
+
+          <div className="empty-listings">
+            <span>⌂</span>
+            <h3>No rooms to display yet</h3>
+            <p>
+              Choose your university and search filters to discover
+              available rooms.
+            </p>
+          </div>
+
         ) : (
+
           <div className="listings-grid">
 
             {listings.map((listing) => {
@@ -344,6 +327,11 @@ function StudentDashboard({ user }) {
                   Number(listing.listing_id)
               )
 
+              const images = listing.images || []
+
+              const currentImageIndex =
+                imageIndexes[listing.listing_id] || 0
+
               return (
                 <article
                   className="listing-card"
@@ -351,69 +339,136 @@ function StudentDashboard({ user }) {
                 >
 
                   <div className="listing-image">
-                    {listing.images?.length > 0 ? (
-                      <img
-                        src={listing.images[0].image_url}
-                        alt={listing.title}
-                      />
+
+                    {images.length > 0 ? (
+                      <>
+
+                        <img
+                          src={images[currentImageIndex]?.image_url}
+                          alt={`${listing.title} - Image ${currentImageIndex + 1}`}
+                        />
+
+                        {images.length > 1 && (
+                          <>
+
+                            <button
+                              type="button"
+                              className="student-gallery-arrow student-gallery-prev"
+                              onClick={() =>
+                                changeImage(
+                                  listing.listing_id,
+                                  -1,
+                                  images.length
+                                )
+                              }
+                              aria-label="Previous image"
+                            >
+                              ‹
+                            </button>
+
+                            <button
+                              type="button"
+                              className="student-gallery-arrow student-gallery-next"
+                              onClick={() =>
+                                changeImage(
+                                  listing.listing_id,
+                                  1,
+                                  images.length
+                                )
+                              }
+                              aria-label="Next image"
+                            >
+                              ›
+                            </button>
+
+                            <span className="student-gallery-counter">
+                              {currentImageIndex + 1} / {images.length}
+                            </span>
+
+                          </>
+                        )}
+
+                      </>
                     ) : (
+
                       <div className="listing-image-placeholder">
                         No Image Available
                       </div>
+
                     )}
+
+                    <span className="listing-price-tag">
+                      {listing.price} EGP
+                    </span>
+
                   </div>
 
                   <div className="listing-content">
 
-                    <h3>{listing.title}</h3>
+                    <div className="listing-card-heading">
 
-                    <p>{listing.address}</p>
+                      <h3>{listing.title}</h3>
 
-                    <strong>{listing.price} EGP</strong>
+                      <button
+                        type="button"
+                        className={`favorite-icon-button ${
+                          isFavorite ? 'is-favorite' : ''
+                        }`}
+                        onClick={() =>
+                          handleToggleFavorite(listing.listing_id)
+                        }
+                        disabled={
+                          favoriteLoading === listing.listing_id
+                        }
+                        aria-label={
+                          isFavorite
+                            ? 'Remove from favorites'
+                            : 'Add to favorites'
+                        }
+                      >
+                        {favoriteLoading === listing.listing_id
+                          ? '…'
+                          : isFavorite
+                            ? '♥'
+                            : '♡'}
+                      </button>
 
-                    <p>
-                      Distance: {listing.distance_km ?? 'N/A'} KM
+                    </div>
+
+                    <p className="listing-address">
+                      ⌖ {listing.address}
                     </p>
 
-                    <p>
-                      Gender Policy: {listing.gender_policy}
-                    </p>
+                    <div className="listing-details">
+                      <span>
+                        ↗ {listing.distance_km ?? 'N/A'} KM
+                      </span>
 
-                    <p>
-                      Landlord: {listing.landlord_name}
-                    </p>
+                      <span>{listing.gender_policy}</span>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleToggleFavorite(listing.listing_id)
-                      }
-                      disabled={
-                        favoriteLoading === listing.listing_id
-                      }
-                    >
-                      {favoriteLoading === listing.listing_id
-                        ? 'Please wait...'
-                        : isFavorite
-                          ? '❤️ Remove from Favorites'
-                          : '🤍 Add to Favorites'}
-                    </button>
+                    <p className="listing-landlord">
+                      Listed by {listing.landlord_name}
+                    </p>
 
                     <button
                       type="button"
                       className="book-room-button"
-                      onClick={() => setSelectedListing(listing)}
+                      onClick={() => onViewRoom(listing)}
                     >
-                      Book Room
+                      View & Book Room
                     </button>
 
                   </div>
+
                 </article>
               )
             })}
 
           </div>
+
         )}
+
       </section>
 
     </main>
