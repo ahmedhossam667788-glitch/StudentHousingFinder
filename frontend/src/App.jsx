@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+
 import Login from './pages/auth/Login'
 import Register from './pages/auth/Register'
 
@@ -8,18 +9,29 @@ import RoomDetails from './pages/student/RoomDetails'
 import MyFavorites from './pages/student/MyFavorites'
 import MyReservations from './pages/student/MyReservations'
 import PaymentResult from './pages/student/PaymentResult'
+import StudentProfile from './pages/student/StudentProfile'
 
 import AdminDashboard from './pages/admin/AdminDashboard'
 import ManageListings from './pages/admin/ManageListings'
 import ManageUsers from './pages/admin/ManageUsers'
 import ApprovalHistory from './pages/admin/ApprovalHistory'
+import ManageUniversities from './pages/admin/ManageUniversities'
 
 import LandlordDashboard from './pages/landlord/LandlordDashboard'
 import LandlordReservations from './pages/landlord/LandlordReservations'
 
 import './App.css'
 
-function AppLayout({ user, title, subtitle, items, activePage, onNavigate, onLogout, children }) {
+function AppLayout({
+  user,
+  title,
+  subtitle,
+  items,
+  activePage,
+  onNavigate,
+  onLogout,
+  children
+}) {
   return (
     <div className="app-layout">
       <aside className="app-sidebar">
@@ -35,6 +47,7 @@ function AppLayout({ user, title, subtitle, items, activePage, onNavigate, onLog
           <div className="user-avatar">
             {user.full_name?.charAt(0)?.toUpperCase() || 'U'}
           </div>
+
           <div className="user-info">
             <strong>{user.full_name}</strong>
             <span>{user.role}</span>
@@ -47,7 +60,9 @@ function AppLayout({ user, title, subtitle, items, activePage, onNavigate, onLog
           {items.map((item) => (
             <button
               key={item.id}
-              className={`sidebar-link ${activePage === item.id ? 'active' : ''}`}
+              className={`sidebar-link ${
+                activePage === item.id ? 'active' : ''
+              }`}
               onClick={() => onNavigate(item.id)}
             >
               <span className="sidebar-link-icon">{item.icon}</span>
@@ -61,6 +76,7 @@ function AppLayout({ user, title, subtitle, items, activePage, onNavigate, onLog
             <span>↪</span>
             Logout
           </button>
+
           <p>Student Housing Finder</p>
         </div>
       </aside>
@@ -76,6 +92,7 @@ function AppLayout({ user, title, subtitle, items, activePage, onNavigate, onLog
             <div className="topbar-avatar">
               {user.full_name?.charAt(0)?.toUpperCase() || 'U'}
             </div>
+
             <div>
               <strong>{user.full_name}</strong>
               <span>{user.role}</span>
@@ -115,9 +132,15 @@ function App() {
     setUser(data.user)
   }
 
+  const handleProfileUpdated = (updatedUser) => {
+    localStorage.setItem('user', JSON.stringify(updatedUser))
+    setUser(updatedUser)
+  }
+
   const handleLogout = () => {
     localStorage.removeItem('token')
     localStorage.removeItem('user')
+
     setUser(null)
     setAuthPage('login')
     setStudentPage('dashboard')
@@ -147,11 +170,13 @@ function App() {
     )
   }
 
+  // STUDENT
   if (user.role === 'student') {
     const items = [
       { id: 'dashboard', label: 'Find Rooms', icon: '⌕' },
       { id: 'favorites', label: 'My Favorites', icon: '♡' },
-      { id: 'reservations', label: 'My Reservations', icon: '▣' }
+      { id: 'reservations', label: 'My Reservations', icon: '▣' },
+      { id: 'profile', label: 'My Profile', icon: '♙' }
     ]
 
     const pageTitle = selectedRoom
@@ -173,6 +198,11 @@ function App() {
             listing={selectedRoom}
             onBack={() => setSelectedRoom(null)}
           />
+        ) : studentPage === 'profile' ? (
+          <StudentProfile
+            user={user}
+            onProfileUpdated={handleProfileUpdated}
+          />
         ) : studentPage === 'favorites' ? (
           <MyFavorites />
         ) : studentPage === 'reservations' ? (
@@ -187,12 +217,14 @@ function App() {
     )
   }
 
+  // ADMIN
   if (user.role === 'admin') {
     const items = [
       { id: 'dashboard', label: 'Dashboard', icon: '▦' },
       { id: 'listings', label: 'Manage Listings', icon: '⌂' },
       { id: 'users', label: 'Manage Users', icon: '♙' },
-      { id: 'history', label: 'Approval History', icon: '◷' }
+      { id: 'history', label: 'Approval History', icon: '◷' },
+      { id: 'universities', label: 'Manage Universities', icon: '🎓' }
     ]
 
     return (
@@ -211,6 +243,8 @@ function App() {
           <ManageUsers />
         ) : adminPage === 'history' ? (
           <ApprovalHistory />
+        ) : adminPage === 'universities' ? (
+          <ManageUniversities />
         ) : (
           <AdminDashboard user={user} />
         )}
@@ -218,6 +252,7 @@ function App() {
     )
   }
 
+  // LANDLORD
   if (user.role === 'landlord') {
     const items = [
       { id: 'dashboard', label: 'My Rooms', icon: '⌂' },

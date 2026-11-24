@@ -32,7 +32,9 @@ exports.handler = async (event) => {
       "USER_REGISTERED",
       "USER_UPDATED",
       "USER_DELETED",
-      "USER_ROLE_CHANGED"
+      "USER_ROLE_CHANGED",
+      "USER_SUSPENDED",
+      "USER_REACTIVATED"
     ];
 
     if (!user_id || !allowedEvents.includes(event_type)) {

@@ -5488,3 +5488,434 @@ body {
   background: #1d4ed8;
 }
 
+/* =====================================
+   STUDENT PROFILE - EDIT PROFILE
+===================================== */
+
+.student-profile {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 0 15px;
+}
+
+.student-profile .profile-card {
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 18px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+.student-profile .profile-card h2 {
+  color: #172554;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.student-profile .profile-card > p {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.student-profile form {
+  display: flex;
+  flex-direction: column;
+}
+
+.student-profile form label {
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 18px 0 9px;
+}
+
+.student-profile form input,
+.student-profile form select {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 15px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #172033;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.student-profile form input:focus,
+.student-profile form select:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.student-profile form input:disabled,
+.student-profile form select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.student-profile form button[type="submit"] {
+  min-height: 48px;
+  margin-top: 30px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.student-profile form button[type="submit"]:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.student-profile form button[type="submit"]:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.student-profile .auth-error,
+.student-profile .auth-success {
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+  .student-profile {
+    margin: 10px auto;
+    padding: 0;
+  }
+
+  .student-profile .profile-card {
+    padding: 25px 20px;
+    border-radius: 14px;
+  }
+
+  .student-profile .profile-card h2 {
+    font-size: 22px;
+  }
+}
+
+/* =====================================
+   ADMIN - MANAGE UNIVERSITIES
+===================================== */
+
+.manage-universities {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Header */
+
+.universities-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.universities-header h2 {
+  color: #172554;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.universities-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+.universities-count {
+  min-width: 145px;
+  padding: 17px 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.universities-count strong {
+  color: #2563eb;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.universities-count span {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Add University Form */
+
+.university-form-card {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.university-form-card h3 {
+  color: #172554;
+  font-size: 19px;
+  font-weight: 750;
+  margin: 0 0 24px;
+}
+
+.university-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.university-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.university-field label {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.university-field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dbe2ea;
+  border-radius: 9px;
+  background: #f8fafc;
+  color: #172033;
+  font-size: 14px;
+  outline: none;
+  transition: 0.2s;
+}
+
+.university-field input::placeholder {
+  color: #94a3b8;
+}
+
+.university-field input:focus {
+  border-color: #2563eb;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.university-form-card form > button {
+  margin-top: 24px;
+  min-height: 46px;
+  padding: 0 25px;
+  border: none;
+  border-radius: 9px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.university-form-card form > button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.university-form-card form > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Messages */
+
+.manage-universities .auth-error,
+.manage-universities .auth-success {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Universities List */
+
+.universities-list-card {
+  background: #ffffff;
+  padding: 25px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+}
+
+.universities-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.universities-list-header h3 {
+  color: #172554;
+  font-size: 18px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.universities-list-header button {
+  padding: 9px 15px;
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.universities-list-header button:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.universities-list-header button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.universities-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.universities-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.universities-table thead {
+  background: #f8fafc;
+}
+
+.universities-table th {
+  padding: 15px 16px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.universities-table td {
+  padding: 16px;
+  color: #475569;
+  font-size: 14px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.universities-table tbody tr {
+  transition: background 0.2s;
+}
+
+.universities-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.universities-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.universities-table .university-name-cell {
+  color: #172554;
+  font-weight: 700;
+}
+
+.universities-empty {
+  padding: 30px 15px;
+  color: #94a3b8;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .universities-header {
+    align-items: stretch;
+  }
+
+  .universities-count {
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .university-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .university-form-card,
+  .universities-list-card {
+    padding: 20px 16px;
+  }
+
+  .universities-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .university-form-card form > button {
+    width: 100%;
+  }
+
+  .universities-table th,
+  .universities-table td {
+    padding: 13px 11px;
+    font-size: 12px;
+  }
+}
+
+.university-delete-btn {
+  padding: 8px 15px;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #dc2626;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.university-delete-btn:hover:not(:disabled) {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.university-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+

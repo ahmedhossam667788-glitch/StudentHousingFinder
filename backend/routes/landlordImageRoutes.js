@@ -17,6 +17,115 @@ const router = express.Router();
 
 router.use(authenticateToken, authorizeRoles("landlord"));
 
+// ==========================================
+// CREATE NEW LISTING
+// ==========================================
+
+router.post("/listings", async (req, res) => {
+    try {
+        const {
+            title,
+            description,
+            address,
+            city,
+            price,
+            gender_policy,
+            latitude,
+            longitude,
+            house_rules
+        } = req.body;
+
+        // Validate required fields
+        if (
+            !title?.trim() ||
+            !address?.trim() ||
+            !city?.trim() ||
+            price === undefined ||
+            latitude === undefined ||
+            longitude === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required listing details"
+            });
+        }
+
+        const numericPrice = Number(price);
+        const numericLatitude = Number(latitude);
+        const numericLongitude = Number(longitude);
+
+        if (
+            !Number.isFinite(numericPrice) ||
+            numericPrice <= 0 ||
+            !Number.isFinite(numericLatitude) ||
+            !Number.isFinite(numericLongitude) ||
+            numericLatitude < -90 ||
+            numericLatitude > 90 ||
+            numericLongitude < -180 ||
+            numericLongitude > 180
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid price or location coordinates"
+            });
+        }
+
+        const allowedPolicies = ["any", "male", "female"];
+
+        if (!allowedPolicies.includes(gender_policy)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid gender policy"
+            });
+        }
+
+        const result = await pool.query(
+            `INSERT INTO listings (
+                landlord_id,
+                title,
+                description,
+                address,
+                city,
+                price,
+                gender_policy,
+                latitude,
+                longitude,
+                house_rules,
+                status,
+                is_available
+            )
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'pending', TRUE)
+            RETURNING *`,
+            [
+                req.user.user_id,
+                title.trim(),
+                description || null,
+                address.trim(),
+                city.trim(),
+                numericPrice,
+                gender_policy,
+                numericLatitude,
+                numericLongitude,
+                house_rules || null
+            ]
+        );
+
+        return res.status(201).json({
+            success: true,
+            message: "Listing created successfully and is pending admin approval",
+            listing: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Create listing error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to create listing"
+        });
+    }
+});
+
 const allowedTypes = {
     "image/jpeg": "jpg",
     "image/png": "png",

@@ -2,7 +2,7 @@
 const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
-
+const notificationRoutes = require("./routes/notificationRoutes");
 const app = express();
 const pool = require("./config/db");
 app.use(cors());
@@ -19,6 +19,7 @@ app.use("/api/landlord", landlordRoutes);
 app.use("/api/student", studentRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/universities", universityRoutes);
+app.use("/api/notifications", notificationRoutes);
 const landlordReservationRoutes = require("./routes/landlordReservationRoutes");
 app.use("/api/landlord", landlordReservationRoutes);
 const landlordAvailabilityRoutes = require("./routes/landlordAvailabilityRoutes");

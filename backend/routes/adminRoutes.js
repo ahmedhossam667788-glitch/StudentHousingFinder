@@ -3,12 +3,15 @@ const express = require("express");
 const pool = require("../config/db");
 const authenticateToken = require("../middleware/authMiddleware");
 const authorizeRoles = require("../middleware/roleMiddleware");
+const { sendUserToLambda } = require("../aws/userApiService");
+const { sendNotification } = require("../aws/notificationService");
 
 const router = express.Router();
 
-// Get pending listings
+// ==========================================
+// GET PENDING LISTINGS WITH IMAGES
+// ==========================================
 
- // Get pending listings with their images
 router.get(
     "/listings/pending",
     authenticateToken,
@@ -40,16 +43,15 @@ router.get(
                  ORDER BY l.created_at ASC`
             );
 
-            res.json({
+            return res.json({
                 success: true,
                 count: result.rows.length,
                 listings: result.rows
             });
-
         } catch (error) {
             console.error("Admin pending listings error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to fetch pending listings"
             });
@@ -57,8 +59,10 @@ router.get(
     }
 );
 
+// ==========================================
+// APPROVE LISTING
+// ==========================================
 
-// Approve a listing
 router.patch(
     "/listings/:listingId/approve",
     authenticateToken,
@@ -88,31 +92,71 @@ router.patch(
                 });
             }
 
+            const listing = result.rows[0];
+
+            // Save approval history
             await client.query(
                 `INSERT INTO approval_history
                  (listing_id, admin_id, decision, reason)
                  VALUES ($1, $2, 'approved', $3)`,
                 [
-                    req.params.listingId,
+                    listing.listing_id,
                     req.user.user_id,
-                    req.body.reason || null
+                    req.body?.reason || null
+                ]
+            );
+
+            // Save notification for landlord
+            await client.query(
+                `INSERT INTO notifications
+                 (user_id, listing_id, title, message)
+                 VALUES ($1, $2, $3, $4)`,
+                [
+                    listing.landlord_id,
+                    listing.listing_id,
+                    "Listing Approved",
+                    `Your listing "${listing.title}" has been approved.`
                 ]
             );
 
             await client.query("COMMIT");
 
-            res.json({
+            // Publish SNS notification
+            try {
+                await sendNotification({
+                    subject: "Listing Approved",
+                    message: `Listing "${listing.title}" (ID: ${listing.listing_id}) was approved by an administrator.`
+                });
+
+                console.log(
+                    "SNS listing approval notification sent successfully"
+                );
+            } catch (notificationError) {
+                console.error(
+                    "SNS listing approval notification failed:",
+                    notificationError.message
+                );
+            }
+
+            return res.status(200).json({
                 success: true,
                 message: "Listing approved successfully",
-                listing: result.rows[0]
+                listing
             });
 
         } catch (error) {
-            await client.query("ROLLBACK");
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollbackError) {
+                console.error(
+                    "Approve rollback error:",
+                    rollbackError.message
+                );
+            }
 
             console.error("Approve listing error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to approve listing"
             });
@@ -123,24 +167,27 @@ router.patch(
     }
 );
 
-// Reject a listing
+// ==========================================
+// REJECT LISTING
+// ==========================================
+
 router.patch(
     "/listings/:listingId/reject",
     authenticateToken,
     authorizeRoles("admin"),
     async (req, res) => {
+        const { reason } = req.body || {};
+
+        if (!reason || typeof reason !== "string" || !reason.trim()) {
+            return res.status(400).json({
+                success: false,
+                message: "Rejection reason is required"
+            });
+        }
+
         const client = await pool.connect();
 
         try {
-            const { reason } = req.body;
-
-            if (!reason || !reason.trim()) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Rejection reason is required"
-                });
-            }
-
             await client.query("BEGIN");
 
             const result = await client.query(
@@ -162,31 +209,71 @@ router.patch(
                 });
             }
 
+            const listing = result.rows[0];
+
+            // Save rejection history
             await client.query(
                 `INSERT INTO approval_history
                  (listing_id, admin_id, decision, reason)
                  VALUES ($1, $2, 'rejected', $3)`,
                 [
-                    req.params.listingId,
+                    listing.listing_id,
                     req.user.user_id,
                     reason.trim()
                 ]
             );
 
+            // Save notification for landlord
+            await client.query(
+                `INSERT INTO notifications
+                 (user_id, listing_id, title, message)
+                 VALUES ($1, $2, $3, $4)`,
+                [
+                    listing.landlord_id,
+                    listing.listing_id,
+                    "Listing Rejected",
+                    `Your listing "${listing.title}" has been rejected. Reason: ${reason.trim()}`
+                ]
+            );
+
             await client.query("COMMIT");
 
-            res.json({
+            // Publish SNS notification
+            try {
+                await sendNotification({
+                    subject: "Listing Rejected",
+                    message: `Listing "${listing.title}" (ID: ${listing.listing_id}) was rejected by an administrator. Reason: ${reason.trim()}`
+                });
+
+                console.log(
+                    "SNS listing rejection notification sent successfully"
+                );
+            } catch (notificationError) {
+                console.error(
+                    "SNS listing rejection notification failed:",
+                    notificationError.message
+                );
+            }
+
+            return res.status(200).json({
                 success: true,
                 message: "Listing rejected successfully",
-                listing: result.rows[0]
+                listing
             });
 
         } catch (error) {
-            await client.query("ROLLBACK");
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollbackError) {
+                console.error(
+                    "Reject rollback error:",
+                    rollbackError.message
+                );
+            }
 
             console.error("Reject listing error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to reject listing"
             });
@@ -196,7 +283,11 @@ router.patch(
         }
     }
 );
-// Get all users
+
+// ==========================================
+// GET ALL USERS
+// ==========================================
+
 router.get(
     "/users",
     authenticateToken,
@@ -218,7 +309,7 @@ router.get(
                  ORDER BY u.created_at DESC`
             );
 
-            res.json({
+            return res.json({
                 success: true,
                 count: result.rows.length,
                 users: result.rows
@@ -227,20 +318,288 @@ router.get(
         } catch (error) {
             console.error("Admin users error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to fetch users"
             });
         }
     }
 );
-// Suspend a user account
+
+// ==========================================
+// CHANGE USER ROLE
+// ==========================================
+
+router.patch(
+    "/users/:userId/role",
+    authenticateToken,
+    authorizeRoles("admin"),
+    async (req, res) => {
+        const userId = Number(req.params.userId);
+        const { role: newRole } = req.body || {};
+
+        const allowedRoles = ["student", "landlord"];
+
+        if (!Number.isInteger(userId) || userId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user ID"
+            });
+        }
+
+        if (!allowedRoles.includes(newRole)) {
+            return res.status(400).json({
+                success: false,
+                message: "Role must be student or landlord"
+            });
+        }
+
+        const client = await pool.connect();
+
+        try {
+            await client.query("BEGIN");
+
+            const userResult = await client.query(
+                `SELECT user_id, role, account_status
+                 FROM users
+                 WHERE user_id = $1
+                 FOR UPDATE`,
+                [userId]
+            );
+
+            if (userResult.rows.length === 0) {
+                await client.query("ROLLBACK");
+
+                return res.status(404).json({
+                    success: false,
+                    message: "User not found"
+                });
+            }
+
+            const oldRole = userResult.rows[0].role;
+            const accountStatus = userResult.rows[0].account_status;
+
+            if (oldRole === "admin") {
+                await client.query("ROLLBACK");
+
+                return res.status(403).json({
+                    success: false,
+                    message: "Admin roles cannot be changed"
+                });
+            }
+
+            if (accountStatus === "deleted") {
+                await client.query("ROLLBACK");
+
+                return res.status(409).json({
+                    success: false,
+                    message: "Deleted accounts cannot be modified"
+                });
+            }
+
+            if (oldRole === newRole) {
+                await client.query("COMMIT");
+
+                return res.status(200).json({
+                    success: true,
+                    message: "User already has this role"
+                });
+            }
+
+            const updateResult = await client.query(
+                `UPDATE users
+                 SET role = $1
+                 WHERE user_id = $2
+                 RETURNING
+                    user_id,
+                    full_name,
+                    email,
+                    role,
+                    account_status,
+                    university_id`,
+                [newRole, userId]
+            );
+
+            await client.query("COMMIT");
+
+            try {
+                await sendUserToLambda({
+                    userId,
+                    eventType: "USER_ROLE_CHANGED"
+                });
+
+                console.log("AWS user role change event sent successfully");
+
+            } catch (awsError) {
+                console.error(
+                    "AWS user role change event failed:",
+                    awsError.message
+                );
+            }
+
+            return res.status(200).json({
+                success: true,
+                message: "User role updated successfully",
+                previousRole: oldRole,
+                user: updateResult.rows[0]
+            });
+
+        } catch (error) {
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollbackError) {
+                console.error(
+                    "Role update rollback error:",
+                    rollbackError.message
+                );
+            }
+
+            console.error("Role update error:", error.message);
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to update user role"
+            });
+
+        } finally {
+            client.release();
+        }
+    }
+);
+
+// ==========================================
+// SOFT DELETE USER
+// ==========================================
+
+router.delete(
+    "/users/:userId",
+    authenticateToken,
+    authorizeRoles("admin"),
+    async (req, res) => {
+        const userId = Number(req.params.userId);
+
+        if (!Number.isInteger(userId) || userId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid user ID"
+            });
+        }
+
+        const client = await pool.connect();
+
+        try {
+            await client.query("BEGIN");
+
+            const userResult = await client.query(
+                `SELECT user_id, full_name, email, role, account_status
+                 FROM users
+                 WHERE user_id = $1
+                 FOR UPDATE`,
+                [userId]
+            );
+
+            if (userResult.rows.length === 0) {
+                await client.query("ROLLBACK");
+
+                return res.status(404).json({
+                    success: false,
+                    message: "User not found"
+                });
+            }
+
+            const user = userResult.rows[0];
+
+            if (user.role === "admin") {
+                await client.query("ROLLBACK");
+
+                return res.status(403).json({
+                    success: false,
+                    message: "Admin accounts cannot be deleted"
+                });
+            }
+
+            if (user.account_status === "deleted") {
+                await client.query("ROLLBACK");
+
+                return res.status(409).json({
+                    success: false,
+                    message: "User account is already deleted"
+                });
+            }
+
+            const result = await client.query(
+                `UPDATE users
+                 SET account_status = 'deleted'
+                 WHERE user_id = $1
+                 RETURNING user_id, full_name, email, role, account_status`,
+                [userId]
+            );
+
+            await client.query("COMMIT");
+
+            try {
+                await sendUserToLambda({
+                    userId,
+                    eventType: "USER_DELETED"
+                });
+
+                console.log("AWS user deletion event sent successfully");
+
+            } catch (awsError) {
+                console.error(
+                    "AWS user deletion event failed:",
+                    awsError.message
+                );
+            }
+
+            return res.status(200).json({
+                success: true,
+                message: "User account deleted successfully",
+                user: result.rows[0]
+            });
+
+        } catch (error) {
+            try {
+                await client.query("ROLLBACK");
+            } catch (rollbackError) {
+                console.error(
+                    "Delete rollback error:",
+                    rollbackError.message
+                );
+            }
+
+            console.error("Delete user error:", error.message);
+
+            return res.status(500).json({
+                success: false,
+                message: "Failed to delete user account"
+            });
+
+        } finally {
+            client.release();
+        }
+    }
+);
+
+// ==========================================
+// SUSPEND USER
+// ==========================================
+
 router.patch(
     "/users/:userId/suspend",
     authenticateToken,
     authorizeRoles("admin"),
     async (req, res) => {
         try {
+            const userId = Number(req.params.userId);
+
+            if (!Number.isInteger(userId) || userId <= 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid user ID"
+                });
+            }
+
             const result = await pool.query(
                 `UPDATE users
                  SET account_status = 'suspended'
@@ -248,7 +607,7 @@ router.patch(
                    AND role IN ('student', 'landlord')
                    AND account_status = 'active'
                  RETURNING user_id, full_name, email, role, account_status`,
-                [req.params.userId]
+                [userId]
             );
 
             if (result.rows.length === 0) {
@@ -258,7 +617,22 @@ router.patch(
                 });
             }
 
-            res.json({
+            try {
+                await sendUserToLambda({
+                    userId,
+                    eventType: "USER_SUSPENDED"
+                });
+
+                console.log("AWS user suspension event sent successfully");
+
+            } catch (awsError) {
+                console.error(
+                    "AWS user suspension event failed:",
+                    awsError.message
+                );
+            }
+
+            return res.json({
                 success: true,
                 message: "User account suspended successfully",
                 user: result.rows[0]
@@ -267,20 +641,33 @@ router.patch(
         } catch (error) {
             console.error("Suspend user error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to suspend user"
             });
         }
     }
 );
-// Reactivate a suspended user account
+
+// ==========================================
+// REACTIVATE USER
+// ==========================================
+
 router.patch(
     "/users/:userId/reactivate",
     authenticateToken,
     authorizeRoles("admin"),
     async (req, res) => {
         try {
+            const userId = Number(req.params.userId);
+
+            if (!Number.isInteger(userId) || userId <= 0) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid user ID"
+                });
+            }
+
             const result = await pool.query(
                 `UPDATE users
                  SET account_status = 'active'
@@ -288,7 +675,7 @@ router.patch(
                    AND role IN ('student', 'landlord')
                    AND account_status = 'suspended'
                  RETURNING user_id, full_name, email, role, account_status`,
-                [req.params.userId]
+                [userId]
             );
 
             if (result.rows.length === 0) {
@@ -298,7 +685,22 @@ router.patch(
                 });
             }
 
-            res.json({
+            try {
+                await sendUserToLambda({
+                    userId,
+                    eventType: "USER_REACTIVATED"
+                });
+
+                console.log("AWS user reactivation event sent successfully");
+
+            } catch (awsError) {
+                console.error(
+                    "AWS user reactivation event failed:",
+                    awsError.message
+                );
+            }
+
+            return res.json({
                 success: true,
                 message: "User account reactivated successfully",
                 user: result.rows[0]
@@ -307,14 +709,18 @@ router.patch(
         } catch (error) {
             console.error("Reactivate user error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to reactivate user"
             });
         }
     }
 );
-// Get listing approval history
+
+// ==========================================
+// GET LISTING APPROVAL HISTORY
+// ==========================================
+
 router.get(
     "/approval-history",
     authenticateToken,
@@ -339,7 +745,7 @@ router.get(
                  ORDER BY ah.created_at DESC`
             );
 
-            res.json({
+            return res.json({
                 success: true,
                 count: result.rows.length,
                 history: result.rows
@@ -348,14 +754,18 @@ router.get(
         } catch (error) {
             console.error("Approval history error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to fetch approval history"
             });
         }
     }
 );
-// Get admin dashboard statistics
+
+// ==========================================
+// GET ADMIN DASHBOARD STATISTICS
+// ==========================================
+
 router.get(
     "/dashboard/stats",
     authenticateToken,
@@ -374,7 +784,7 @@ router.get(
                     (SELECT COUNT(*) FROM reservations) AS total_reservations
             `);
 
-            res.json({
+            return res.json({
                 success: true,
                 stats: result.rows[0]
             });
@@ -382,11 +792,12 @@ router.get(
         } catch (error) {
             console.error("Dashboard statistics error:", error.message);
 
-            res.status(500).json({
+            return res.status(500).json({
                 success: false,
                 message: "Failed to fetch dashboard statistics"
             });
         }
     }
 );
+
 module.exports = router;

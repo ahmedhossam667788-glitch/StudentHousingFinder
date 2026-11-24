@@ -20,20 +20,15 @@ const iam = new IAMClient({
 async function createRole() {
   const roleName = "StudentHousingLambdaRole";
 
-  let role;
-
   try {
     const existing = await iam.send(
       new GetRoleCommand({ RoleName: roleName })
     );
 
-    role = existing.Role;
-    console.log("IAM Role already exists:", role.Arn);
+    console.log("IAM Role already exists:", existing.Role.Arn);
 
   } catch (error) {
-    if (error.name !== "NoSuchEntityException") {
-      throw error;
-    }
+    if (error.name !== "NoSuchEntityException") throw error;
 
     const result = await iam.send(
       new CreateRoleCommand({
@@ -52,31 +47,82 @@ async function createRole() {
       })
     );
 
-    role = result.Role;
-    console.log("IAM Role created:", role.Arn);
+    console.log("IAM Role created:", result.Role.Arn);
   }
 
-  await iam.send(
-    new PutRolePolicyCommand({
-      RoleName: roleName,
-      PolicyName: "BookingEventsDynamoDBAccess",
-      PolicyDocument: JSON.stringify({
-        Version: "2012-10-17",
-        Statement: [{
-          Effect: "Allow",
-          Action: [
-            "dynamodb:PutItem"
-          ],
-          Resource: [
-  "arn:aws:dynamodb:us-east-1:000000000000:table/BookingEvents",
-  "arn:aws:dynamodb:us-east-1:000000000000:table/UserEvents"
-]
-        }]
-      })
+  // Existing DynamoDB permissions
+  await iam.send(new PutRolePolicyCommand({
+    RoleName: roleName,
+    PolicyName: "BookingEventsDynamoDBAccess",
+    PolicyDocument: JSON.stringify({
+      Version: "2012-10-17",
+      Statement: [{
+        Effect: "Allow",
+        Action: ["dynamodb:PutItem"],
+        Resource: [
+          "arn:aws:dynamodb:us-east-1:000000000000:table/BookingEvents",
+          "arn:aws:dynamodb:us-east-1:000000000000:table/UserEvents"
+        ]
+      }]
     })
-  );
+  }));
 
-  console.log("DynamoDB PutItem permission added successfully!");
+  // NotificationEvents DynamoDB permission
+  await iam.send(new PutRolePolicyCommand({
+    RoleName: roleName,
+    PolicyName: "NotificationEventsDynamoDBAccess",
+    PolicyDocument: JSON.stringify({
+      Version: "2012-10-17",
+      Statement: [{
+        Effect: "Allow",
+        Action: ["dynamodb:PutItem"],
+        Resource:
+          "arn:aws:dynamodb:us-east-1:000000000000:table/NotificationEvents"
+      }]
+    })
+  }));
+
+  // SQS permissions
+  await iam.send(new PutRolePolicyCommand({
+    RoleName: roleName,
+    PolicyName: "NotificationQueueAccess",
+    PolicyDocument: JSON.stringify({
+      Version: "2012-10-17",
+      Statement: [{
+        Effect: "Allow",
+        Action: [
+          "sqs:ReceiveMessage",
+          "sqs:DeleteMessage",
+          "sqs:GetQueueAttributes"
+        ],
+        Resource:
+          "arn:aws:sqs:us-east-1:000000000000:StudentHousingNotificationQueue"
+      }]
+    })
+  }));
+
+  // CloudWatch Logs permissions
+  await iam.send(new PutRolePolicyCommand({
+    RoleName: roleName,
+    PolicyName: "LambdaCloudWatchLogsAccess",
+    PolicyDocument: JSON.stringify({
+      Version: "2012-10-17",
+      Statement: [{
+        Effect: "Allow",
+        Action: [
+          "logs:CreateLogGroup",
+          "logs:CreateLogStream",
+          "logs:PutLogEvents"
+        ],
+        Resource: "*"
+      }]
+    })
+  }));
+
+  console.log("Existing DynamoDB permissions preserved!");
+  console.log("NotificationEvents permission added!");
+  console.log("SQS permissions added!");
+  console.log("CloudWatch Logs permissions added!");
 }
 
 createRole()

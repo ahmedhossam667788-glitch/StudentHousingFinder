@@ -34,7 +34,7 @@ async function testUserEvents() {
       }))
     );
   } catch (error) {
-    console.error("Error reading UserEvents:", error.message);
+    console.error("Error reading UserEvents:", error);
   } finally {
     client.destroy();
   }

@@ -1,7 +1,9 @@
 
 const express = require("express");
 const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtoken");
 const pool = require("../config/db");
+const authenticateToken = require("../middleware/authMiddleware");
 const { sendUserToLambda } = require("../aws/userApiService");
 
 const router = express.Router();
@@ -75,7 +77,6 @@ router.post("/register", async (req, res) => {
 
         const newUser = result.rows[0];
 
-        // Send user registration event to AWS Lambda
         try {
             await sendUserToLambda({
                 userId: newUser.user_id,
@@ -83,7 +84,6 @@ router.post("/register", async (req, res) => {
             });
 
             console.log("AWS user registration event sent successfully");
-
         } catch (awsError) {
             console.error(
                 "AWS user registration event failed:",
@@ -148,14 +148,21 @@ router.post("/login", async (req, res) => {
             });
         }
 
-        if (user.account_status !== "active") {
-            return res.status(403).json({
-                success: false,
-                message: "Your account is suspended"
-            });
-        }
+     if (user.account_status === "deleted") {
+    return res.status(403).json({
+        success: false,
+        message: "Your account has been deleted"
+    });
+}
 
-        const token = require("jsonwebtoken").sign(
+if (user.account_status === "suspended") {
+    return res.status(403).json({
+        success: false,
+        message: "Your account has been suspended"
+    });
+}
+
+        const token = jwt.sign(
             {
                 user_id: user.user_id,
                 role: user.role
@@ -180,6 +187,114 @@ router.post("/login", async (req, res) => {
         return res.status(500).json({
             success: false,
             message: "Login failed"
+        });
+    }
+});
+
+// Update logged-in user's profile
+router.patch("/profile", authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.user_id;
+        const { full_name, email, university_id } = req.body;
+
+        if (!full_name || !email) {
+            return res.status(400).json({
+                success: false,
+                message: "Full name and email are required"
+            });
+        }
+
+        const normalizedName = full_name.trim();
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (!normalizedName || !normalizedEmail) {
+            return res.status(400).json({
+                success: false,
+                message: "Full name and email cannot be empty"
+            });
+        }
+
+        const existingUser = await pool.query(
+            `SELECT user_id
+             FROM users
+             WHERE email = $1 AND user_id <> $2`,
+            [normalizedEmail, userId]
+        );
+
+        if (existingUser.rows.length > 0) {
+            return res.status(409).json({
+                success: false,
+                message: "Email is already used by another account"
+            });
+        }
+
+        const currentUserResult = await pool.query(
+            `SELECT role
+             FROM users
+             WHERE user_id = $1`,
+            [userId]
+        );
+
+        if (currentUserResult.rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "User not found"
+            });
+        }
+
+        const currentRole = currentUserResult.rows[0].role;
+
+        if (currentRole === "student" && !university_id) {
+            return res.status(400).json({
+                success: false,
+                message: "Students must select a university"
+            });
+        }
+
+        const result = await pool.query(
+            `UPDATE users
+             SET full_name = $1,
+                 email = $2,
+                 university_id = $3
+             WHERE user_id = $4
+             RETURNING user_id, full_name, email, role, university_id`,
+            [
+                normalizedName,
+                normalizedEmail,
+                currentRole === "student" ? university_id : null,
+                userId
+            ]
+        );
+
+        const updatedUser = result.rows[0];
+
+        // Send user update event to AWS Lambda
+        try {
+            await sendUserToLambda({
+                userId: updatedUser.user_id,
+                eventType: "USER_UPDATED"
+            });
+
+            console.log("AWS user update event sent successfully");
+        } catch (awsError) {
+            console.error(
+                "AWS user update event failed:",
+                awsError.message
+            );
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Profile updated successfully",
+            user: updatedUser
+        });
+
+    } catch (error) {
+        console.error("Profile update error:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Profile update failed"
         });
     }
 });

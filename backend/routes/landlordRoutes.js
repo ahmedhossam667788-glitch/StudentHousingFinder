@@ -40,6 +40,138 @@ router.get("/listings", async (req, res) => {
 });
 
 // ==========================================
+// UPDATE LANDLORD LISTING
+// Every edit requires admin re-approval
+// ==========================================
+
+router.put("/listings/:listingId", async (req, res) => {
+    try {
+        const listingId = Number(req.params.listingId);
+
+        const {
+            title,
+            description,
+            address,
+            city,
+            price,
+            gender_policy,
+            latitude,
+            longitude,
+            house_rules
+        } = req.body;
+
+        // Validate listing ID
+        if (!Number.isInteger(listingId) || listingId <= 0) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid listing ID"
+            });
+        }
+
+        // Validate required fields
+        if (
+            typeof title !== "string" ||
+            !title.trim() ||
+            typeof address !== "string" ||
+            !address.trim() ||
+            typeof city !== "string" ||
+            !city.trim() ||
+            price === undefined ||
+            latitude === undefined ||
+            longitude === undefined
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Please provide all required listing fields"
+            });
+        }
+
+        // Validate numeric fields
+        const numericPrice = Number(price);
+        const numericLatitude = Number(latitude);
+        const numericLongitude = Number(longitude);
+
+        if (
+            !Number.isFinite(numericPrice) ||
+            numericPrice <= 0 ||
+            !Number.isFinite(numericLatitude) ||
+            numericLatitude < -90 ||
+            numericLatitude > 90 ||
+            !Number.isFinite(numericLongitude) ||
+            numericLongitude < -180 ||
+            numericLongitude > 180
+        ) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid price or location coordinates"
+            });
+        }
+
+        // Validate gender policy
+        if (!["any", "male", "female"].includes(gender_policy)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid gender policy"
+            });
+        }
+
+        // Update only the listing owned by the logged-in landlord
+        // Reset status to pending after every edit
+        const result = await pool.query(
+            `UPDATE listings
+             SET
+                title = $1,
+                description = $2,
+                address = $3,
+                city = $4,
+                price = $5,
+                gender_policy = $6,
+                latitude = $7,
+                longitude = $8,
+                house_rules = $9,
+                status = 'pending'
+             WHERE listing_id = $10
+               AND landlord_id = $11
+             RETURNING *`,
+            [
+                title.trim(),
+                description || "",
+                address.trim(),
+                city.trim(),
+                numericPrice,
+                gender_policy,
+                numericLatitude,
+                numericLongitude,
+                house_rules || "",
+                listingId,
+                req.user.user_id
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: "Listing not found or you do not own this listing"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Listing updated successfully. Waiting for admin approval.",
+            listing: result.rows[0]
+        });
+
+    } catch (error) {
+        console.error("Update landlord listing:", error.message);
+
+        return res.status(500).json({
+            success: false,
+            message: "Failed to update listing"
+        });
+    }
+});
+
+// ==========================================
 // GET PAID RESERVATION REQUESTS
 // ==========================================
 
@@ -92,7 +224,6 @@ router.get("/reservations", async (req, res) => {
         });
     }
 });
-
 
 // ==========================================
 // CONFIRM OR REJECT PAID RESERVATION
@@ -307,7 +438,6 @@ router.patch("/reservations/:reservationId", async (req, res) => {
         } catch (awsError) {
             console.error("AWS booking event failed:", awsError.message);
 
-            // Database update succeeded, but AWS delivery failed
             return res.status(200).json({
                 success: true,
                 message: `Reservation ${status} successfully, but AWS event delivery failed`,

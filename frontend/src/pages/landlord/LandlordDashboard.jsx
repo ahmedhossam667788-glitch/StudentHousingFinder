@@ -29,6 +29,8 @@ function LandlordDashboard({ user }) {
   }
 
   const [listings, setListings] = useState([])
+  const [notifications, setNotifications] = useState([])
+  const [notificationsLoading, setNotificationsLoading] = useState(false)
   const [form, setForm] = useState(emptyForm)
   const [editingId, setEditingId] = useState(null)
   const [showForm, setShowForm] = useState(false)
@@ -66,8 +68,33 @@ function LandlordDashboard({ user }) {
     }
   }
 
+  const loadNotifications = async () => {
+    try {
+      setNotificationsLoading(true)
+
+      const response = await fetch('http://localhost:5000/api/notifications', {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to load notifications')
+      }
+
+      setNotifications(data.notifications || [])
+    } catch (err) {
+      console.error('Load notifications error:', err.message)
+    } finally {
+      setNotificationsLoading(false)
+    }
+  }
+
   useEffect(() => {
     loadListings()
+    loadNotifications()
   }, [])
 
   const handleChange = (e) => {
@@ -329,6 +356,35 @@ function LandlordDashboard({ user }) {
       setSaving(false)
     }
   }
+  const markNotificationAsRead = async (notificationId) => {
+  try {
+    const response = await fetch(
+      `http://localhost:5000/api/notifications/${notificationId}/read`,
+      {
+        method: 'PATCH',
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+
+    const data = await response.json()
+
+    if (!response.ok) {
+      throw new Error(data.message || 'Failed to mark notification as read')
+    }
+
+    setNotifications((previousNotifications) =>
+      previousNotifications.map((notification) =>
+        notification.notification_id === notificationId
+          ? { ...notification, is_read: true }
+          : notification
+      )
+    )
+  } catch (err) {
+    console.error('Mark notification as read error:', err.message)
+  }
+}
 
   const closeManager = () => {
     setSelectedListing(null)
@@ -410,6 +466,76 @@ function LandlordDashboard({ user }) {
           ✓ {message}
         </div>
       )}
+
+      <section className="landlord-panel">
+        <div className="landlord-panel-heading">
+          <div>
+            <span className="landlord-eyebrow">UPDATES</span>
+            <h2>
+              Notifications (
+              {notifications.filter((notification) => !notification.is_read).length}{' '}
+              unread)
+            </h2>
+            <p>Updates about your room listings and admin decisions.</p>
+          </div>
+
+          <button
+            className="landlord-manage-button"
+            onClick={loadNotifications}
+            disabled={notificationsLoading}
+          >
+            {notificationsLoading ? 'Refreshing...' : '↻ Refresh'}
+          </button>
+        </div>
+
+        {notificationsLoading && notifications.length === 0 ? (
+          <p>Loading notifications...</p>
+        ) : notifications.length > 0 ? (
+          <div className="landlord-period-list">
+            {notifications.map((notification) => (
+              <article
+                key={notification.notification_id}
+                className="landlord-period-card"
+              >
+                <div>
+                  <strong>{notification.title}</strong>
+                  <p>{notification.message}</p>
+                  <small>
+                    {new Date(notification.created_at).toLocaleString()}
+                  </small>
+                </div>
+
+             <div className="landlord-notification-actions">
+  <span
+    className={`landlord-availability-badge ${
+      notification.is_read ? 'available' : 'unavailable'
+    }`}
+  >
+    {notification.is_read ? 'Read' : 'New'}
+  </span>
+
+  {!notification.is_read && (
+    <button
+      type="button"
+      className="landlord-manage-button"
+      onClick={() =>
+        markNotificationAsRead(notification.notification_id)
+      }
+    >
+      Mark as Read
+    </button>
+  )}
+</div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className="landlord-empty-state">
+            <span>🔔</span>
+            <p>You don't have any notifications yet.</p>
+          </div>
+        )}
+      </section>
 
       <section className="landlord-stats">
         <article className="landlord-stat-card">

@@ -1,4 +1,3 @@
-
 const express = require("express");
 const pool = require("../config/db");
 const authenticateToken = require("../middleware/authMiddleware");
@@ -360,7 +359,7 @@ router.delete(
                 `DELETE FROM favorites
                  WHERE student_id = $1 AND listing_id = $2
                  RETURNING *`,
-                [req.params.listingId, req.user.user_id]
+                [req.user.user_id, req.params.listingId]
             );
 
             if (result.rows.length === 0) {
