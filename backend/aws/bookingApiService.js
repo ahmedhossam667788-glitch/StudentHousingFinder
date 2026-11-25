@@ -1,4 +1,3 @@
-
 const API_URL = process.env.BOOKING_API_URL;
 
 async function sendBookingToLambda({
@@ -8,7 +7,8 @@ async function sendBookingToLambda({
   eventType = "BOOKING_CREATED",
 }) {
   if (!API_URL) {
-    throw new Error("BOOKING_API_URL is missing from .env");
+    console.warn("BOOKING_API_URL not set, skipping Lambda call");
+    return { success: true, skipped: true };
   }
 
   const response = await fetch(API_URL, {
