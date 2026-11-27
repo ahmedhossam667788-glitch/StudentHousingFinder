@@ -1,0 +1,13 @@
+{
+  "000000000000/arn:aws:resource-explorer-2:us-east-1:000000000000:index/70fda963-3a18-4ae5-b56c-f3ce405056a6" : {
+    "arn" : "arn:aws:resource-explorer-2:us-east-1:000000000000:index/70fda963-3a18-4ae5-b56c-f3ce405056a6",
+    "region" : "us-east-1",
+    "type" : "AGGREGATOR",
+    "state" : "ACTIVE",
+    "tags" : { },
+    "createdAt" : "2026-11-23T16:04:34.454202037Z",
+    "lastUpdatedAt" : "2026-11-23T16:04:34.454202037Z",
+    "replicatingFrom" : [ ],
+    "replicatingTo" : [ ]
+  }
+}

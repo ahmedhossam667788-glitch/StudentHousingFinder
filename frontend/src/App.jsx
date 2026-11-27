@@ -21,6 +21,7 @@ import LandlordDashboard from './pages/landlord/LandlordDashboard'
 import LandlordReservations from './pages/landlord/LandlordReservations'
 
 import './App.css'
+import './theme.css'
 
 function AppLayout({
   user,
@@ -33,76 +34,49 @@ function AppLayout({
   children
 }) {
   return (
-    <div className="app-layout">
-      <aside className="app-sidebar">
-        <div className="sidebar-brand">
-          <div className="brand-icon">S</div>
-          <div>
-            <h2>Student Housing</h2>
-            <span>Finder</span>
-          </div>
-        </div>
-
-        <div className="sidebar-user">
-          <div className="user-avatar">
-            {user.full_name?.charAt(0)?.toUpperCase() || 'U'}
+    <div className="shell">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <img src="/logo.svg" alt="" width="30" height="30" />
+            <span className="brand-name">Student Housing</span>
           </div>
 
-          <div className="user-info">
-            <strong>{user.full_name}</strong>
-            <span>{user.role}</span>
-          </div>
-        </div>
+          <nav className="tabs">
+            {items.map((item) => (
+              <button
+                key={item.id}
+                className={`tab ${activePage === item.id ? 'active' : ''}`}
+                onClick={() => onNavigate(item.id)}
+              >
+                <span className="tab-icon">{item.icon}</span>
+                <span className="tab-label">{item.label}</span>
+              </button>
+            ))}
+          </nav>
 
-        <div className="sidebar-section-label">MENU</div>
-
-        <nav className="sidebar-nav">
-          {items.map((item) => (
-            <button
-              key={item.id}
-              className={`sidebar-link ${
-                activePage === item.id ? 'active' : ''
-              }`}
-              onClick={() => onNavigate(item.id)}
-            >
-              <span className="sidebar-link-icon">{item.icon}</span>
-              <span>{item.label}</span>
-            </button>
-          ))}
-        </nav>
-
-        <div className="sidebar-bottom">
-          <button className="sidebar-logout" onClick={onLogout}>
-            <span>↪</span>
-            Logout
-          </button>
-
-          <p>Student Housing Finder</p>
-        </div>
-      </aside>
-
-      <main className="app-main">
-        <header className="app-topbar">
-          <div>
-            <h1>{title}</h1>
-            <p>{subtitle}</p>
-          </div>
-
-          <div className="topbar-profile">
-            <div className="topbar-avatar">
+          <div className="who">
+            <span className="who-avatar">
               {user.full_name?.charAt(0)?.toUpperCase() || 'U'}
-            </div>
-
-            <div>
+            </span>
+            <span className="who-text">
               <strong>{user.full_name}</strong>
-              <span>{user.role}</span>
-            </div>
+              <small>{user.role}</small>
+            </span>
+            <button className="who-logout" onClick={onLogout}>
+              Logout
+            </button>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <section className="app-content">
-          {children}
-        </section>
+      <main className="stage">
+        <div className="stage-head" key={title}>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
+        </div>
+
+        <section className="app-content">{children}</section>
       </main>
     </div>
   )

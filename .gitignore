@@ -30,3 +30,4 @@ backend/aws/*.zip
 
 # Test files
 backend/test-room.jpg
+*.zip

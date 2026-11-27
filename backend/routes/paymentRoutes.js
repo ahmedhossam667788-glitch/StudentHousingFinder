@@ -55,8 +55,17 @@ router.post("/reservations/:reservationId/checkout", async (req, res) => {
         try {
             frontendUrl = new URL(FRONTEND_URL.trim());
 
-            if (frontendUrl.protocol !== "https:") {
-                throw new Error("Frontend URL must use HTTPS.");
+            const isLocalhost =
+                frontendUrl.hostname === "localhost" ||
+                frontendUrl.hostname === "127.0.0.1";
+
+            if (
+                frontendUrl.protocol !== "https:" &&
+                !(frontendUrl.protocol === "http:" && isLocalhost)
+            ) {
+                throw new Error(
+                    "Frontend URL must use HTTPS except for localhost."
+                );
             }
         } catch (error) {
             return res.status(500).json({
@@ -133,27 +142,16 @@ router.post("/reservations/:reservationId/checkout", async (req, res) => {
             ).toISOString(),
 
             maxFailureAttempts: 3,
-
             paymentType: "credit",
-
             amount: Number(reservation.amount).toFixed(2),
-
             currency: reservation.currency || "EGP",
-
             order: orderReference,
-
             merchantId: KASHIER_MERCHANT_ID,
-
             merchantRedirect: redirectUrl,
-
             display: "ar",
-
             type: "external",
-
             allowedMethods: "card",
-
             defaultMethod: "card",
-
             description: `Student Housing Reservation ${reservationId}`,
 
             customer: {
@@ -161,9 +159,7 @@ router.post("/reservations/:reservationId/checkout", async (req, res) => {
             },
 
             saveCard: "optional",
-
             retrieveSavedCard: false,
-
             interactionSource: "ECOMMERCE"
         };
 

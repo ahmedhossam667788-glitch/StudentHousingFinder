@@ -1,0 +1,204 @@
+/* theme.css — refined navy + coral look. Loaded AFTER App.css. */
+
+:root {
+  --navy: #1f2a44;
+  --navy-d: #141c30;
+  --soft: #e8ebf2;
+  --coral: #e8604c;
+  --coral-d: #c9452f;
+  --bg: #f4f5f8;
+  --card: #ffffff;
+  --line: #dde1e8;
+  --mut: #5b6773;
+  --serif: Fraunces, Georgia, "Times New Roman", serif;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+body { background: var(--bg); color: var(--navy); font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3 { font-family: var(--serif); color: var(--navy); font-weight: 600; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ============ SHELL: top bar + tabs, no sidebar ============ */
+.shell { min-height: 100vh; }
+.topbar { position: sticky; top: 0; z-index: 60; background: var(--card); border-bottom: 1px solid var(--line); }
+.topbar-inner { max-width: 1200px; margin: 0 auto; padding: 0 20px; height: 64px; display: flex; align-items: center; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-name { font: 600 18px var(--serif); color: var(--navy); white-space: nowrap; }
+.tabs { flex: 1; display: flex; gap: 6px; height: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; white-space: nowrap;
+  background: none; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+  color: var(--mut); font-weight: 500; font-size: 14px; transition: color .2s, border-color .2s;
+}
+.tab:hover { color: var(--navy); }
+.tab.active { color: var(--navy); border-bottom-color: var(--coral); }
+.tab-icon { font-size: 16px; }
+.who { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.who-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--navy); display: grid; place-items: center; font-weight: 600; }
+.who-text { display: flex; flex-direction: column; line-height: 1.25; }
+.who-text strong { font-size: 13px; }
+.who-text small { color: var(--mut); text-transform: capitalize; font-size: 12px; }
+.who-logout { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; color: var(--navy); font-weight: 500; font-size: 13px; transition: border-color .2s, background .2s; }
+.who-logout:hover { border-color: var(--navy); background: var(--soft); }
+
+.stage { max-width: 1200px; margin: 0 auto; padding: 8px 20px 80px; }
+.stage-head { margin: 30px 0 22px; animation: rise .4s var(--ease) both; }
+.stage-head h1 { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.1; letter-spacing: -.4px; }
+.stage-head p { margin: 8px 0 0; color: var(--mut); font-size: 15px; }
+.app-content { padding: 0; }
+.app-content > * { animation: rise .45s var(--ease) both; }
+.app-content > *:nth-child(2) { animation-delay: .06s; }
+.app-content > *:nth-child(3) { animation-delay: .12s; }
+.app-content > *:nth-child(n+4) { animation-delay: .18s; }
+.student-dashboard, .landlord-dashboard { padding: 0; max-width: none; }
+
+/* ============ SURFACES ============ */
+.listing-card, .room-info-card, .room-booking-card, .search-panel, .landlord-panel,
+.student-stat-card, .admin-stat-card, .approval-stat-card, .landlord-stat-card, .manage-user-stat,
+.reservation-stat-card, .landlord-reservation-stat, .favorites-summary, .stat-card,
+.admin-users-table-wrapper, .approval-history-table-wrapper, .booking-modal {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 28, 48, .04);
+}
+
+/* Welcome banners: solid navy */
+[class$="-welcome"] {
+  position: relative; overflow: hidden; background: var(--navy); color: #fff;
+  border: 0; border-radius: 16px; box-shadow: none;
+}
+[class$="-welcome"] h1, [class$="-welcome"] h2, [class$="-welcome"] h3 { color: #fff; }
+[class$="-welcome"] p, [class$="-welcome"] span { color: #c9d0e0; }
+.welcome-label, .section-eyebrow { display: none; }
+.welcome-decoration, [class$="-welcome-icon"] {
+  background: rgba(255, 255, 255, .1); color: #fff; border-radius: 14px; box-shadow: none;
+}
+
+/* Stats */
+.student-stat-card, .admin-stat-card, .approval-stat-card, .landlord-stat-card, .manage-user-stat,
+.reservation-stat-card, .landlord-reservation-stat, .favorites-summary { transition: border-color .2s, transform .2s; }
+.student-stat-card:hover, .admin-stat-card:hover, .approval-stat-card:hover, .landlord-stat-card:hover,
+.manage-user-stat:hover, .reservation-stat-card:hover, .landlord-reservation-stat:hover { border-color: #b8c0cf; transform: translateY(-2px); }
+.stat-icon, .admin-stat-icon, .approval-stat-icon, .landlord-stat-icon, .manage-user-stat-icon,
+.reservation-stat-icon, .favorites-summary-icon, .search-heading-icon { background: var(--soft); color: var(--navy); border-radius: 12px; }
+
+/* ============ LISTINGS ============ */
+.listing-card { overflow: hidden; transition: border-color .2s, transform .25s var(--ease), box-shadow .25s; }
+.listing-card:hover { border-color: #b8c0cf; transform: translateY(-3px); box-shadow: 0 10px 24px rgba(20, 28, 48, .09); }
+.listing-image { background: var(--soft); }
+.listing-image img { transition: transform .5s var(--ease); }
+.listing-card:hover .listing-image img { transform: scale(1.04); }
+.listing-price-tag { background: #fff; color: var(--navy); border-radius: 8px; font: 600 14px var(--serif); box-shadow: 0 1px 3px rgba(20, 28, 48, .18); }
+.listing-address, .listing-details span, .listing-landlord { color: var(--mut); }
+.favorite-icon-button { background: #fff; border: 0; border-radius: 50%; box-shadow: 0 1px 4px rgba(20, 28, 48, .2); transition: transform .2s; }
+.favorite-icon-button:hover { transform: scale(1.1); color: var(--coral); }
+
+/* ============ FORMS ============ */
+input, select, textarea { background: #fff; color: var(--navy); border: 1px solid var(--line); border-radius: 10px; transition: border-color .2s, box-shadow .2s; }
+input:hover, select:hover, textarea:hover { border-color: #b8c0cf; }
+input:focus, select:focus, textarea:focus, .auth-card input:focus {
+  outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(31, 42, 68, .14);
+}
+label, .filter-grid label { font-weight: 500; color: var(--navy); }
+
+/* ============ BUTTONS ============ */
+button { transition: background .2s, border-color .2s, color .2s, transform .1s; }
+.auth-card button[type="submit"], .room-submit-booking, .approve-button, .book-room-button,
+.landlord-add-button, .landlord-save-button, .landlord-confirm-button, .reactivate-user-button,
+.search-panel button[type="submit"] {
+  background: var(--navy); color: #fff; border: 0; border-radius: 10px; font-weight: 500;
+}
+.auth-card button[type="submit"]:hover:not(:disabled), .room-submit-booking:hover:not(:disabled),
+.approve-button:hover, .book-room-button:hover, .landlord-add-button:hover, .landlord-save-button:hover,
+.landlord-confirm-button:hover, .reactivate-user-button:hover, .search-panel button[type="submit"]:hover { background: var(--navy-d); }
+.landlord-edit-button, .landlord-manage-button, .landlord-refresh-button, .refresh-users-button,
+.room-back-button, .landlord-cancel-button, .landlord-close-button {
+  background: #fff; color: var(--navy); border: 1px solid var(--line); border-radius: 10px; font-weight: 500;
+}
+.landlord-edit-button:hover, .landlord-manage-button:hover, .landlord-refresh-button:hover,
+.refresh-users-button:hover, .room-back-button:hover, .landlord-cancel-button:hover, .landlord-close-button:hover {
+  background: var(--soft); border-color: var(--navy);
+}
+.reject-button, .landlord-reject-button, .cancel-reservation-button, .remove-favorite-button {
+  background: #fff; color: var(--coral-d); border: 1px solid #f0c3bb; border-radius: 10px; font-weight: 500;
+}
+.reject-button:hover, .landlord-reject-button:hover, .cancel-reservation-button:hover, .remove-favorite-button:hover {
+  background: var(--coral-d); color: #fff; border-color: var(--coral-d);
+}
+button:not(:disabled):active { transform: scale(.98); }
+.auth-switch button { color: var(--coral-d); font-weight: 500; }
+button:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+/* ============ TABLES, CHIPS, MODAL ============ */
+.admin-users-table-wrapper, .approval-history-table-wrapper { overflow-x: auto; }
+.admin-users-table th, .approval-history-table th { background: var(--soft); color: var(--navy); font-weight: 600; }
+.admin-users-table tbody tr, .approval-history-table tbody tr { transition: background .15s; }
+.admin-users-table tbody tr:hover, .approval-history-table tbody tr:hover { background: #f8f9fb; }
+.status-pending, .status-confirmed, .status-rejected, .status-cancelled, .user-role-badge,
+.listing-pending-badge, .landlord-status-badge, .landlord-availability-badge, .approval-decision-badge {
+  border-radius: 999px; font-weight: 500;
+}
+.status-pending, .listing-pending-badge { background: #fdf0d5; color: #7a4b00; }
+.status-confirmed { background: #dff3e6; color: #1b6b3a; }
+.status-rejected { background: #fde4e0; color: #a12b1a; }
+.status-cancelled { background: var(--soft); color: #4a5568; }
+.booking-modal { box-shadow: 0 24px 60px rgba(20, 28, 48, .28); animation: rise .3s var(--ease) both; }
+[class^="empty-"], .landlord-empty-state, .landlord-reservations-empty {
+  background: var(--card); border: 1px dashed #b8c0cf; border-radius: 16px; color: var(--mut);
+}
+
+/* Room details */
+.room-main-image, .room-main-image > img { border-radius: 14px; }
+.room-main-image { overflow: hidden; }
+.room-main-image > img { transition: transform .5s var(--ease); }
+.room-main-image:hover > img { transform: scale(1.03); }
+.room-thumbnail { border-radius: 10px; transition: transform .2s; }
+.room-thumbnail:hover { transform: translateY(-2px); }
+.room-details-price strong { color: var(--navy); font-family: var(--serif); }
+.room-details-page > * { animation: rise .45s var(--ease) both; }
+
+/* ============ LOGIN / REGISTER: split screen ============ */
+.auth-container {
+  position: relative; overflow: hidden; min-height: 100vh; padding: 0; background: #fff;
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+}
+.auth-container::before {
+  content: "A room near campus, without the guesswork.";
+  align-self: stretch; display: flex; align-items: flex-end; padding: 56px 56px 72px;
+  background: var(--navy); color: #fff;
+  font: 600 clamp(34px, 4.2vw, 56px)/1.08 var(--serif); letter-spacing: -.5px;
+}
+.auth-container::after { content: url("/logo-white.svg"); position: absolute; left: 56px; top: 48px; }
+.auth-card {
+  width: calc(100% - 48px); max-width: 420px; margin: 32px auto; padding: 36px 32px;
+  border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 8px 30px rgba(20, 28, 48, .07);
+  animation: rise .5s .1s var(--ease) both;
+}
+.auth-card h1 { font-size: 32px; margin: 0 0 6px; }
+.auth-card > p { color: var(--mut); }
+.auth-error { background: #fde4e0; color: #a12b1a; border-radius: 10px; }
+.auth-success { background: #dff3e6; color: #1b6b3a; border-radius: 10px; }
+
+/* ============ MOBILE ============ */
+@media (max-width: 860px) {
+  .brand-name, .who-text { display: none; }
+  .topbar-inner { gap: 12px; padding: 0 12px; }
+}
+@media (max-width: 640px) {
+  .topbar { position: static; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; height: 60px; background: var(--card); border-top: 1px solid var(--line); justify-content: space-around; z-index: 70; }
+  .tab { flex-direction: column; justify-content: center; gap: 2px; font-size: 11px; padding: 0 8px; border-bottom: 0; border-top: 2px solid transparent; }
+  .tab.active { border-top-color: var(--coral); }
+  .tab-icon { font-size: 18px; }
+  .stage { padding-bottom: 100px; }
+  .listings-grid { grid-template-columns: 1fr; }
+  .auth-container { grid-template-columns: 1fr; }
+  .auth-container::before { display: none; }
+  .auth-container::after { position: static; display: block; margin: 28px 0 0 24px; }
+  .auth-card { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
